@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Scanter</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fscanter1886back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-surface shadow-sm border-b border-border sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-xl font-semibold text-text-primary">Scanter</h1>
+                    </div>
+
+                    <!-- User Menu -->
+                    <div class="flex items-center space-x-4">
+                        <!-- Notifications -->
+                        <button class="relative p-2 text-secondary-600 hover:text-primary transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM10.07 2.82l3.12 3.12M7 7l3 3M3 3l18 18"></path>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 bg-error-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+
+                        <!-- User Profile -->
+                        <div class="flex items-center space-x-3">
+                            <div class="hidden sm:block text-right">
+                                <p class="text-sm font-medium text-text-primary" id="userName">Admin User</p>
+                                <p class="text-xs text-secondary-600" id="userRole">Administrator</p>
+                            </div>
+                            <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                                <span class="text-primary-600 font-medium text-sm" id="userInitials">AU</span>
+                            </div>
+                        </div>
+
+                        <!-- Logout -->
+                        <button onclick="logout()" class="p-2 text-secondary-600 hover:text-error-600 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bg-surface border-b border-border">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex space-x-8 overflow-x-auto">
+                    <a href="dashboard.html" class="flex items-center space-x-2 py-4 px-2 border-b-2 border-primary text-primary font-medium whitespace-nowrap">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="document_scanner.html" class="flex items-center space-x-2 py-4 px-2 border-b-2 border-transparent text-secondary-600 hover:text-primary hover:border-primary transition-colors whitespace-nowrap">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        </svg>
+                        <span>Scanner</span>
+                    </a>
+                    <a href="ocr_results.html" class="flex items-center space-x-2 py-4 px-2 border-b-2 border-transparent text-secondary-600 hover:text-primary hover:border-primary transition-colors whitespace-nowrap">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span>OCR Results</span>
+                    </a>
+                    <a href="record_management.html" class="flex items-center space-x-2 py-4 px-2 border-b-2 border-transparent text-secondary-600 hover:text-primary hover:border-primary transition-colors whitespace-nowrap">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        <span>Records</span>
+                    </a>
+                    <a href="admin_panel.html" class="flex items-center space-x-2 py-4 px-2 border-b-2 border-transparent text-secondary-600 hover:text-primary hover:border-primary transition-colors whitespace-nowrap" id="adminNavLink">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-7xl mx-auto w-full px-4 py-6">
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-semibold text-text-primary mb-2">Welcome back, <span id="welcomeUserName">Admin</span>!</h2>
+                <p class="text-secondary-600">Here's what's happening with your document processing today.</p>
+            </div>
+
+            <!-- Summary Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Total Documents -->
+                <div class="card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-secondary-600">Total Documents</p>
+                            <p class="text-2xl font-semibold text-text-primary" id="totalDocuments">247</p>
+                            <p class="text-sm text-success-600 flex items-center mt-1">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                                +12% from last week
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accuracy Rate -->
+                <div class="card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-secondary-600">Accuracy Rate</p>
+                            <p class="text-2xl font-semibold text-text-primary" id="accuracyRate">94.8%</p>
+                            <p class="text-sm text-success-600 flex items-center mt-1">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                                +2.1% improvement
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Approvals -->
+                <div class="card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-secondary-600">Pending Approvals</p>
+                            <p class="text-2xl font-semibold text-text-primary" id="pendingApprovals">18</p>
+                            <p class="text-sm text-warning-600 flex items-center mt-1">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Requires attention
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-warning-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-warning-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Processed -->
+                <div class="card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-secondary-600">Today's Processed</p>
+                            <p class="text-2xl font-semibold text-text-primary" id="todayProcessed">32</p>
+                            <p class="text-sm text-secondary-600 flex items-center mt-1">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Last updated: 2 min ago
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                <a href="document_scanner.html" class="btn-primary py-3 px-6 text-center flex items-center justify-center space-x-2 min-h-[48px]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                    </svg>
+                    <span>Scan New Document</span>
+                </a>
+                <button onclick="triggerFileUpload()" class="btn-secondary py-3 px-6 flex items-center justify-center space-x-2 min-h-[48px]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <span>Upload Files</span>
+                </button>
+                <input type="file" id="fileUpload" accept="image/*,.pdf" multiple class="hidden">
+            </div>
+
+            <!-- Search and Filter Controls -->
+            <div class="card mb-6">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <!-- Search -->
+                    <div class="flex-1 max-w-md">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="searchInput"
+                                class="input-field pl-10 pr-10"
+                                placeholder="Search by Roll Number, Student Name..."
+                            >
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
+                            <button id="clearSearch" class="absolute inset-y-0 right-0 pr-3 flex items-center hidden">
+                                <svg class="w-5 h-5 text-secondary-400 hover:text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="flex flex-wrap gap-3">
+                        <select id="statusFilter" class="input-field min-w-[120px]">
+                            <option value="">All Status</option>
+                            <option value="processed">Processed</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        
+                        <select id="dateFilter" class="input-field min-w-[120px]">
+                            <option value="">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+
+                        <button id="resetFilters" class="btn-secondary px-4 py-2 flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Batch Actions -->
+                <div id="batchActions" class="hidden mt-4 pt-4 border-t border-border">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm text-secondary-600" id="selectedCount">0 selected</span>
+                            <button id="selectAll" class="text-sm text-primary hover:text-primary-700">Select All</button>
+                            <button id="deselectAll" class="text-sm text-secondary-600 hover:text-secondary-700">Deselect All</button>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <select id="bulkAction" class="input-field text-sm">
+                                <option value="">Bulk Actions</option>
+                                <option value="approve">Approve Selected</option>
+                                <option value="reject">Reject Selected</option>
+                                <option value="delete">Delete Selected</option>
+                                <option value="export">Export Selected</option>
+                            </select>
+                            <button id="applyBulkAction" class="btn-primary px-4 py-2 text-sm">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="documentsGrid">
+                <!-- Document Card 1 -->
+                <div class="card hover:shadow-lg transition-shadow duration-200 document-card" data-status="processed" data-date="2025-11-01">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="document-checkbox h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-lg overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1715959454309-d91db366128e" 
+                                    alt="Student document thumbnail showing academic form"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;"
+                                >
+                            </div>
+                        </div>
+                        <span class="status-success">Processed</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Roll Number:</span>
+                            <span class="font-data text-sm text-text-primary">CS2021001</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Student Name:</span>
+                            <span class="text-sm text-text-primary font-medium">Sarah Johnson</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Processed:</span>
+                            <span class="text-sm text-secondary-600">Nov 1, 2025 - 9:45 AM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Accuracy:</span>
+                            <span class="text-sm text-success-600 font-medium">96.2%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <a href="ocr_results.html" class="flex-1 btn-primary py-2 text-sm text-center">View Details</a>
+                        <button class="btn-secondary px-3 py-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Card 2 -->
+                <div class="card hover:shadow-lg transition-shadow duration-200 document-card" data-status="pending" data-date="2025-11-01">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="document-checkbox h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-lg overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1547751459-7079b440bfd0" 
+                                    alt="Academic transcript document thumbnail"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;"
+                                >
+                            </div>
+                        </div>
+                        <span class="status-warning">Pending</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Roll Number:</span>
+                            <span class="font-data text-sm text-text-primary">CS2021002</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Student Name:</span>
+                            <span class="text-sm text-text-primary font-medium">Michael Chen</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Processed:</span>
+                            <span class="text-sm text-secondary-600">Nov 1, 2025 - 9:30 AM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Accuracy:</span>
+                            <span class="text-sm text-warning-600 font-medium">87.4%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <a href="ocr_results.html" class="flex-1 btn-primary py-2 text-sm text-center">Review</a>
+                        <button class="btn-secondary px-3 py-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Card 3 -->
+                <div class="card hover:shadow-lg transition-shadow duration-200 document-card" data-status="approved" data-date="2025-10-31">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="document-checkbox h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-lg overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1617283011395-41c9ce26db49" 
+                                    alt="Student grade sheet document thumbnail"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;"
+                                >
+                            </div>
+                        </div>
+                        <span class="status-success">Approved</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Roll Number:</span>
+                            <span class="font-data text-sm text-text-primary">CS2021003</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Student Name:</span>
+                            <span class="text-sm text-text-primary font-medium">Emily Rodriguez</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Processed:</span>
+                            <span class="text-sm text-secondary-600">Oct 31, 2025 - 4:15 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Accuracy:</span>
+                            <span class="text-sm text-success-600 font-medium">98.7%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <a href="record_management.html" class="flex-1 btn-primary py-2 text-sm text-center">View Record</a>
+                        <button class="btn-secondary px-3 py-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Card 4 -->
+                <div class="card hover:shadow-lg transition-shadow duration-200 document-card" data-status="processed" data-date="2025-10-31">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="document-checkbox h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-lg overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1715959454309-d91db366128e" 
+                                    alt="Student examination form document thumbnail"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;"
+                                >
+                            </div>
+                        </div>
+                        <span class="status-success">Processed</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Roll Number:</span>
+                            <span class="font-data text-sm text-text-primary">CS2021004</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Student Name:</span>
+                            <span class="text-sm text-text-primary font-medium">David Kumar</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Processed:</span>
+                            <span class="text-sm text-secondary-600">Oct 31, 2025 - 2:20 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Accuracy:</span>
+                            <span class="text-sm text-success-600 font-medium">92.1%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <a href="ocr_results.html" class="flex-1 btn-primary py-2 text-sm text-center">View Details</a>
+                        <button class="btn-secondary px-3 py-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Card 5 -->
+                <div class="card hover:shadow-lg transition-shadow duration-200 document-card" data-status="pending" data-date="2025-10-30">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="document-checkbox h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-lg overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1621972600482-125ba9cc6483" 
+                                    alt="Academic certificate document thumbnail"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;"
+                                >
+                            </div>
+                        </div>
+                        <span class="status-warning">Pending</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Roll Number:</span>
+                            <span class="font-data text-sm text-text-primary">CS2021005</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Student Name:</span>
+                            <span class="text-sm text-text-primary font-medium">Lisa Thompson</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Processed:</span>
+                            <span class="text-sm text-secondary-600">Oct 30, 2025 - 11:45 AM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Accuracy:</span>
+                            <span class="text-sm text-warning-600 font-medium">84.3%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <a href="ocr_results.html" class="flex-1 btn-primary py-2 text-sm text-center">Review</a>
+                        <button class="btn-secondary px-3 py-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Card 6 -->
+                <div class="card hover:shadow-lg transition-shadow duration-200 document-card" data-status="approved" data-date="2025-10-30">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="document-checkbox h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                            <div class="w-12 h-12 bg-secondary-100 rounded-lg overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1529573468717-079454a8c356" 
+                                    alt="Student enrollment form document thumbnail"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;"
+                                >
+                            </div>
+                        </div>
+                        <span class="status-success">Approved</span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Roll Number:</span>
+                            <span class="font-data text-sm text-text-primary">CS2021006</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Student Name:</span>
+                            <span class="text-sm text-text-primary font-medium">James Wilson</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Processed:</span>
+                            <span class="text-sm text-secondary-600">Oct 30, 2025 - 9:10 AM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-secondary-600">Accuracy:</span>
+                            <span class="text-sm text-success-600 font-medium">95.8%</span>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <a href="record_management.html" class="flex-1 btn-primary py-2 text-sm text-center">View Record</a>
+                        <button class="btn-secondary px-3 py-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-8">
+                <button id="loadMoreBtn" class="btn-secondary px-6 py-3">
+                    <span id="loadMoreText">Load More Documents</span>
+                    <div id="loadMoreSpinner" class="hidden ml-2">
+                        <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Empty State (Hidden by default) -->
+            <div id="emptyState" class="hidden text-center py-12">
+                <div class="w-24 h-24 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-12 h-12 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-medium text-text-primary mb-2">No documents found</h3>
+                <p class="text-secondary-600 mb-6">Try adjusting your search or filter criteria, or scan a new document to get started.</p>
+                <a href="document_scanner.html" class="btn-primary">Scan New Document</a>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-surface border-t border-border py-4 mt-8">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <p class="text-sm text-secondary-500">
+                    © 2025 Scanter. All Rights Reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating Action Button (Mobile) -->
+    <div class="fixed bottom-6 right-6 lg:hidden">
+        <a href="document_scanner.html" class="floating-action">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+        </a>
+    </div>
+
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            setupEventListeners();
+            updateUserInfo();
+        });
+
+        function initializeDashboard() {
+            // Check authentication
+            const userEmail = localStorage.getItem('userEmail');
+            const userRole = localStorage.getItem('userRole');
+            
+            if (!userEmail) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Update user interface based on role
+            if (userRole !== 'admin') {
+                const adminNavLink = document.getElementById('adminNavLink');
+                if (adminNavLink) {
+                    adminNavLink.style.display = 'none';
+                }
+            }
+
+            // Simulate real-time updates
+            setInterval(updateMetrics, 30000); // Update every 30 seconds
+        }
+
+        function updateUserInfo() {
+            const userEmail = localStorage.getItem('userEmail');
+            const userRole = localStorage.getItem('userRole');
+            
+            if (userEmail) {
+                const userName = userEmail.includes('admin') ? 'Admin User' : 'Staff User';
+                const userInitials = userName.split(' ').map(n => n[0]).join('');
+                
+                document.getElementById('userName').textContent = userName;
+                document.getElementById('userRole').textContent = userRole === 'admin' ? 'Administrator' : 'Staff Member';
+                document.getElementById('userInitials').textContent = userInitials;
+                document.getElementById('welcomeUserName').textContent = userName.split(' ')[0];
+            }
+        }
+
+        function updateMetrics() {
+            // Simulate real-time metric updates
+            const totalDocs = document.getElementById('totalDocuments');
+            const accuracy = document.getElementById('accuracyRate');
+            const pending = document.getElementById('pendingApprovals');
+            const todayProcessed = document.getElementById('todayProcessed');
+
+            // Add small random variations to simulate real-time updates
+            const currentTotal = parseInt(totalDocs.textContent);
+            const currentToday = parseInt(todayProcessed.textContent);
+            
+            if (Math.random() > 0.7) { // 30% chance of update
+                totalDocs.textContent = currentTotal + Math.floor(Math.random() * 3);
+                todayProcessed.textContent = currentToday + Math.floor(Math.random() * 2);
+            }
+        }
+
+        function setupEventListeners() {
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const clearSearch = document.getElementById('clearSearch');
+            
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                clearSearch.classList.toggle('hidden', !query);
+                filterDocuments();
+            });
+
+            clearSearch.addEventListener('click', function() {
+                searchInput.value = '';
+                this.classList.add('hidden');
+                filterDocuments();
+            });
+
+            // Filter functionality
+            document.getElementById('statusFilter').addEventListener('change', filterDocuments);
+            document.getElementById('dateFilter').addEventListener('change', filterDocuments);
+            document.getElementById('resetFilters').addEventListener('click', resetFilters);
+
+            // Batch selection
+            const documentCheckboxes = document.querySelectorAll('.document-checkbox');
+            documentCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateBatchActions);
+            });
+
+            document.getElementById('selectAll').addEventListener('click', selectAllDocuments);
+            document.getElementById('deselectAll').addEventListener('click', deselectAllDocuments);
+            document.getElementById('applyBulkAction').addEventListener('click', applyBulkAction);
+
+            // File upload
+            document.getElementById('fileUpload').addEventListener('change', handleFileUpload);
+
+            // Load more
+            document.getElementById('loadMoreBtn').addEventListener('click', loadMoreDocuments);
+        }
+
+        function filterDocuments() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const dateFilter = document.getElementById('dateFilter').value;
+            
+            const documentCards = document.querySelectorAll('.document-card');
+            let visibleCount = 0;
+
+            documentCards.forEach(card => {
+                const rollNumber = card.querySelector('.font-data').textContent.toLowerCase();
+                const studentName = card.querySelector('.font-medium').textContent.toLowerCase();
+                const status = card.dataset.status;
+                const date = card.dataset.date;
+                
+                let matchesSearch = !searchQuery || 
+                    rollNumber.includes(searchQuery) || 
+                    studentName.includes(searchQuery);
+                
+                let matchesStatus = !statusFilter || status === statusFilter;
+                
+                let matchesDate = true;
+                if (dateFilter) {
+                    const cardDate = new Date(date);
+                    const today = new Date();
+                    
+                    switch(dateFilter) {
+                        case 'today':
+                            matchesDate = cardDate.toDateString() === today.toDateString();
+                            break;
+                        case 'week':
+                            const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+                            matchesDate = cardDate >= weekAgo;
+                            break;
+                        case 'month':
+                            const monthAgo = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+                            matchesDate = cardDate >= monthAgo;
+                            break;
+                    }
+                }
+                
+                const isVisible = matchesSearch && matchesStatus && matchesDate;
+                card.style.display = isVisible ? 'block' : 'none';
+                
+                if (isVisible) visibleCount++;
+            });
+
+            // Show/hide empty state
+            const emptyState = document.getElementById('emptyState');
+            const documentsGrid = document.getElementById('documentsGrid');
+            
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+                documentsGrid.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                documentsGrid.classList.remove('hidden');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('dateFilter').value = '';
+            document.getElementById('clearSearch').classList.add('hidden');
+            filterDocuments();
+        }
+
+        function updateBatchActions() {
+            const checkboxes = document.querySelectorAll('.document-checkbox');
+            const checkedBoxes = document.querySelectorAll('.document-checkbox:checked');
+            const batchActions = document.getElementById('batchActions');
+            const selectedCount = document.getElementById('selectedCount');
+            
+            if (checkedBoxes.length > 0) {
+                batchActions.classList.remove('hidden');
+                selectedCount.textContent = ${checkedBoxes.length} selected;
+            } else {
+                batchActions.classList.add('hidden');
+            }
+        }
+
+        function selectAllDocuments() {
+            const visibleCheckboxes = document.querySelectorAll('.document-card:not([style*="display: none"]) .document-checkbox');
+            visibleCheckboxes.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+            updateBatchActions();
+        }
+
+        function deselectAllDocuments() {
+            const checkboxes = document.querySelectorAll('.document-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            updateBatchActions();
+        }
+
+        function applyBulkAction() {
+            const action = document.getElementById('bulkAction').value;
+            const checkedBoxes = document.querySelectorAll('.document-checkbox:checked');
+            
+            if (!action || checkedBoxes.length === 0) {
+                alert('Please select an action and at least one document.');
+                return;
+            }
+
+            const confirmMessage = Are you sure you want to ${action} ${checkedBoxes.length} document(s)?;
+            if (confirm(confirmMessage)) {
+                // Simulate bulk action
+                console.log(Applying ${action} to ${checkedBoxes.length} documents);
+                
+                // Show success message
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(${action} applied to ${checkedBoxes.length} documents successfully.);
+                    speechSynthesis.speak(utterance);
+                }
+                
+                // Reset selections
+                deselectAllDocuments();
+                document.getElementById('bulkAction').value = '';
+            }
+        }
+
+        function triggerFileUpload() {
+            document.getElementById('fileUpload').click();
+        }
+
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            if (files.length > 0) {
+                console.log(${files.length} file(s) selected for upload);
+                
+                // Simulate file processing
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(${files.length} file(s) uploaded successfully. Processing started.);
+                    speechSynthesis.speak(utterance);
+                }
+                
+                // Redirect to scanner for processing
+                setTimeout(() => {
+                    window.location.href = 'document_scanner.html';
+                }, 1000);
+            }
+        }
+
+        function loadMoreDocuments() {
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const loadMoreText = document.getElementById('loadMoreText');
+            const loadMoreSpinner = document.getElementById('loadMoreSpinner');
+            
+            // Show loading state
+            loadMoreText.classList.add('hidden');
+            loadMoreSpinner.classList.remove('hidden');
+            loadMoreBtn.disabled = true;
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                // Hide loading state
+                loadMoreText.classList.remove('hidden');
+                loadMoreSpinner.classList.add('hidden');
+                loadMoreBtn.disabled = false;
+                
+                // For demo, just show message
+                alert('No more documents to load.');
+            }, 2000);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userRole');
+                
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance('Logged out successfully.');
+                    speechSynthesis.speak(utterance);
+                }
+                
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + K for search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+            
+            // Escape to clear search
+            if (e.key === 'Escape') {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput === document.activeElement) {
+                    searchInput.blur();
+                    resetFilters();
+                }
+            }
+        });
+
+        // Auto-refresh data every 5 minutes
+        setInterval(() => {
+            console.log('Auto-refreshing dashboard data...');
+            updateMetrics();
+        }, 300000);
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

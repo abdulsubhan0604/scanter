@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Scanner - Scanter</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fscanter1886back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-surface shadow-sm border-b border-border sticky top-0 z-50">
+            <div class="max-w-md mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <!-- Back Button -->
+                    <button onclick="window.location.href='dashboard.html'" class="p-2 -ml-2 text-secondary-600 hover:text-text-primary transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Title -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-lg font-semibold text-text-primary">Document Scanner</h1>
+                    </div>
+
+                    <!-- Settings Button -->
+                    <button id="settingsBtn" class="p-2 -mr-2 text-secondary-600 hover:text-text-primary transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 relative overflow-hidden">
+            <!-- Camera View Container -->
+            <div id="cameraContainer" class="relative w-full h-full bg-secondary-900">
+                <!-- Camera Preview -->
+                <video id="cameraPreview" class="w-full h-full object-cover" autoplay muted playsinline></video>
+                
+                <!-- Edge Detection Overlay -->
+                <canvas id="edgeOverlay" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                
+                <!-- Document Detection Indicator -->
+                <div id="documentDetected" class="absolute top-4 left-1/2 transform -translate-x-1/2 bg-success-600 text-white px-4 py-2 rounded-full text-sm font-medium opacity-0 transition-opacity duration-300">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Document Detected</span>
+                    </div>
+                </div>
+
+                <!-- Camera Controls Overlay -->
+                <div class="absolute inset-0 pointer-events-none">
+                    <!-- Top Controls -->
+                    <div class="absolute top-4 left-4 right-4 flex justify-between items-center pointer-events-auto">
+                        <!-- Flash Toggle -->
+                        <button id="flashToggle" class="p-3 bg-black bg-opacity-50 rounded-full text-white transition-all duration-200 hover:bg-opacity-70">
+                            <svg id="flashIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Camera Switch -->
+                        <button id="cameraSwitchBtn" class="p-3 bg-black bg-opacity-50 rounded-full text-white transition-all duration-200 hover:bg-opacity-70">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Bottom Controls -->
+                    <div class="absolute bottom-8 left-4 right-4 pointer-events-auto">
+                        <div class="flex items-center justify-center space-x-8">
+                            <!-- Upload Button -->
+                            <button id="uploadBtn" class="p-4 bg-black bg-opacity-50 rounded-full text-white transition-all duration-200 hover:bg-opacity-70 active:scale-95">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                </svg>
+                            </button>
+
+                            <!-- Capture Button -->
+                            <button id="captureBtn" class="relative p-6 bg-white rounded-full shadow-lg transition-all duration-200 hover:scale-105 active:scale-95">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <!-- Capture Animation Ring -->
+                                <div id="captureRing" class="absolute inset-0 border-4 border-primary rounded-full opacity-0 scale-110"></div>
+                            </button>
+
+                            <!-- Gallery Button -->
+                            <button id="galleryBtn" class="p-4 bg-black bg-opacity-50 rounded-full text-white transition-all duration-200 hover:bg-opacity-70 active:scale-95">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Area (Hidden by default) -->
+            <div id="uploadArea" class="hidden absolute inset-0 bg-surface">
+                <div class="h-full flex flex-col">
+                    <!-- Upload Header -->
+                    <div class="p-4 border-b border-border">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-semibold text-text-primary">Upload Document</h2>
+                            <button id="closeUploadBtn" class="p-2 text-secondary-600 hover:text-text-primary transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Drag & Drop Area -->
+                    <div class="flex-1 p-4">
+                        <div id="dropZone" class="h-full border-2 border-dashed border-secondary-300 rounded-lg flex flex-col items-center justify-center text-center p-8 transition-colors duration-200 hover:border-primary-500 hover:bg-primary-50">
+                            <div class="mb-4">
+                                <svg class="w-16 h-16 text-secondary-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-medium text-text-primary mb-2">Drop files here</h3>
+                            <p class="text-secondary-600 mb-4">or click to browse</p>
+                            <button id="browseBtn" class="btn-primary px-6 py-3">
+                                Choose Files
+                            </button>
+                            <input type="file" id="fileInput" class="hidden" accept="image/*,.pdf" multiple>
+                            <div class="mt-4 text-sm text-secondary-500">
+                                <p>Supported formats: JPG, PNG, PDF</p>
+                                <p>Maximum size: 10MB per file</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Area (Hidden by default) -->
+            <div id="previewArea" class="hidden absolute inset-0 bg-surface">
+                <div class="h-full flex flex-col">
+                    <!-- Preview Header -->
+                    <div class="p-4 border-b border-border">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-semibold text-text-primary">Document Preview</h2>
+                            <div class="flex items-center space-x-2">
+                                <button id="retakeBtn" class="btn-secondary px-4 py-2">
+                                    Retake
+                                </button>
+                                <button id="processBtn" class="btn-primary px-4 py-2">
+                                    Process
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Content -->
+                    <div class="flex-1 relative overflow-hidden">
+                        <div class="h-full flex items-center justify-center p-4">
+                            <div class="relative max-w-full max-h-full">
+                                <img id="previewImage" src="" alt="Document preview" class="max-w-full max-h-full object-contain rounded-lg shadow-lg">
+                                
+                                <!-- Crop Overlay -->
+                                <div id="cropOverlay" class="absolute inset-0 hidden">
+                                    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+                                    <div id="cropBox" class="absolute border-2 border-white bg-transparent"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Enhancement Controls -->
+                        <div id="enhancementControls" class="absolute bottom-4 left-4 right-4 bg-surface rounded-lg shadow-lg p-4 border border-border">
+                            <div class="space-y-4">
+                                <!-- Brightness Control -->
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">
+                                        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                        </svg>
+                                        Brightness
+                                    </label>
+                                    <input type="range" id="brightnessSlider" min="0" max="200" value="100" class="w-full">
+                                </div>
+
+                                <!-- Rotation Control -->
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-medium text-text-primary">
+                                        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                        </svg>
+                                        Rotate
+                                    </span>
+                                    <div class="flex items-center space-x-2">
+                                        <button id="rotateLeftBtn" class="p-2 bg-secondary-100 rounded-md hover:bg-secondary-200 transition-colors">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                                            </svg>
+                                        </button>
+                                        <button id="rotateRightBtn" class="p-2 bg-secondary-100 rounded-md hover:bg-secondary-200 transition-colors">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10H11a8 8 0 00-8 8v2m18-10l-6-6m6 6l-6 6"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Auto Crop Toggle -->
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-medium text-text-primary">Auto Crop</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="autoCropToggle" class="sr-only peer" checked>
+                                        <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-secondary-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processing Overlay -->
+            <div id="processingOverlay" class="hidden absolute inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
+                <div class="bg-surface rounded-lg p-8 max-w-sm mx-4 text-center">
+                    <div class="mb-4">
+                        <div class="w-16 h-16 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin mx-auto"></div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary mb-2">Processing Document</h3>
+                    <p class="text-secondary-600 mb-4">Extracting text and analyzing content...</p>
+                    <div class="w-full bg-secondary-200 rounded-full h-2">
+                        <div id="progressBar" class="bg-primary-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="progressText" class="text-sm text-secondary-500 mt-2">0% Complete</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bg-surface border-t border-border">
+            <div class="max-w-md mx-auto px-4 py-2">
+                <div class="flex items-center justify-around">
+                    <a href="dashboard.html" class="flex flex-col items-center py-2 px-3 text-secondary-600 hover:text-primary transition-colors">
+                        <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v3H8V5z"></path>
+                        </svg>
+                        <span class="text-xs">Dashboard</span>
+                    </a>
+                    
+                    <a href="document_scanner.html" class="flex flex-col items-center py-2 px-3 text-primary">
+                        <svg class="w-6 h-6 mb-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span class="text-xs">Scanner</span>
+                    </a>
+                    
+                    <a href="ocr_results.html" class="flex flex-col items-center py-2 px-3 text-secondary-600 hover:text-primary transition-colors">
+                        <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span class="text-xs">Results</span>
+                    </a>
+                    
+                    <a href="record_management.html" class="flex flex-col items-center py-2 px-3 text-secondary-600 hover:text-primary transition-colors">
+                        <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        <span class="text-xs">Records</span>
+                    </a>
+                    
+                    <a href="admin_panel.html" class="flex flex-col items-center py-2 px-3 text-secondary-600 hover:text-primary transition-colors">
+                        <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span class="text-xs">Admin</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-60 flex items-end">
+        <div class="action-sheet w-full max-w-md mx-auto">
+            <div class="p-4 border-b border-border">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-text-primary">Camera Settings</h3>
+                    <button id="closeSettingsBtn" class="p-2 text-secondary-600 hover:text-text-primary transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 space-y-4">
+                <!-- Resolution Setting -->
+                <div>
+                    <label class="block text-sm font-medium text-text-primary mb-2">Resolution</label>
+                    <select id="resolutionSelect" class="input-field">
+                        <option value="1280x720">HD (1280x720)</option>
+                        <option value="1920x1080" selected>Full HD (1920x1080)</option>
+                        <option value="3840x2160">4K (3840x2160)</option>
+                    </select>
+                </div>
+                
+                <!-- Auto Focus -->
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-text-primary">Auto Focus</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="autoFocusToggle" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-secondary-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                    </label>
+                </div>
+                
+                <!-- Grid Lines -->
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-text-primary">Grid Lines</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="gridToggle" class="sr-only peer">
+                        <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-secondary-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                    </label>
+                </div>
+                
+                <!-- Sound Effects -->
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-text-primary">Sound Effects</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="soundToggle" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-secondary-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentStream = null;
+        let facingMode = 'environment'; // Start with back camera
+        let flashEnabled = false;
+        let currentRotation = 0;
+        let currentBrightness = 100;
+        let isProcessing = false;
+
+        // DOM elements
+        const cameraContainer = document.getElementById('cameraContainer');
+        const cameraPreview = document.getElementById('cameraPreview');
+        const edgeOverlay = document.getElementById('edgeOverlay');
+        const documentDetected = document.getElementById('documentDetected');
+        const uploadArea = document.getElementById('uploadArea');
+        const previewArea = document.getElementById('previewArea');
+        const processingOverlay = document.getElementById('processingOverlay');
+        const previewImage = document.getElementById('previewImage');
+        const settingsModal = document.getElementById('settingsModal');
+
+        // Initialize camera on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCamera();
+            setupEventListeners();
+            checkCameraPermissions();
+        });
+
+        // Check camera permissions
+        async function checkCameraPermissions() {
+            try {
+                const result = await navigator.permissions.query({ name: 'camera' });
+                if (result.state === 'denied') {
+                    showCameraPermissionError();
+                }
+            } catch (error) {
+                console.log('Permissions API not supported');
+            }
+        }
+
+        // Initialize camera
+        async function initializeCamera() {
+            try {
+                const constraints = {
+                    video: {
+                        facingMode: facingMode,
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 }
+                    }
+                };
+
+                currentStream = await navigator.mediaDevices.getUserMedia(constraints);
+                cameraPreview.srcObject = currentStream;
+                
+                // Start edge detection after camera is ready
+                cameraPreview.addEventListener('loadedmetadata', () => {
+                    startEdgeDetection();
+                });
+
+                // Voice feedback
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance('Camera ready. Position document in frame.');
+                    speechSynthesis.speak(utterance);
+                }
+
+            } catch (error) {
+                console.error('Error accessing camera:', error);
+                showCameraError(error);
+            }
+        }
+
+        // Start edge detection simulation
+        function startEdgeDetection() {
+            const canvas = edgeOverlay;
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size to match video
+            canvas.width = cameraPreview.videoWidth || 1920;
+            canvas.height = cameraPreview.videoHeight || 1080;
+            
+            // Simulate document detection
+            let detectionActive = false;
+            
+            setInterval(() => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Simulate random document detection
+                if (Math.random() > 0.7) {
+                    detectionActive = true;
+                    drawDocumentBounds(ctx);
+                    showDocumentDetected();
+                } else {
+                    detectionActive = false;
+                    hideDocumentDetected();
+                }
+            }, 1000);
+        }
+
+        // Draw document bounds
+        function drawDocumentBounds(ctx) {
+            const width = ctx.canvas.width;
+            const height = ctx.canvas.height;
+            
+            // Calculate document bounds (centered rectangle)
+            const docWidth = width * 0.8;
+            const docHeight = height * 0.6;
+            const x = (width - docWidth) / 2;
+            const y = (height - docHeight) / 2;
+            
+            // Draw detection rectangle
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([10, 5]);
+            ctx.strokeRect(x, y, docWidth, docHeight);
+            
+            // Draw corner markers
+            const cornerSize = 20;
+            ctx.setLineDash([]);
+            ctx.lineWidth = 4;
+            
+            // Top-left corner
+            ctx.beginPath();
+            ctx.moveTo(x, y + cornerSize);
+            ctx.lineTo(x, y);
+            ctx.lineTo(x + cornerSize, y);
+            ctx.stroke();
+            
+            // Top-right corner
+            ctx.beginPath();
+            ctx.moveTo(x + docWidth - cornerSize, y);
+            ctx.lineTo(x + docWidth, y);
+            ctx.lineTo(x + docWidth, y + cornerSize);
+            ctx.stroke();
+            
+            // Bottom-left corner
+            ctx.beginPath();
+            ctx.moveTo(x, y + docHeight - cornerSize);
+            ctx.lineTo(x, y + docHeight);
+            ctx.lineTo(x + cornerSize, y + docHeight);
+            ctx.stroke();
+            
+            // Bottom-right corner
+            ctx.beginPath();
+            ctx.moveTo(x + docWidth - cornerSize, y + docHeight);
+            ctx.lineTo(x + docWidth, y + docHeight);
+            ctx.lineTo(x + docWidth, y + docHeight - cornerSize);
+            ctx.stroke();
+        }
+
+        // Show document detected indicator
+        function showDocumentDetected() {
+            documentDetected.style.opacity = '1';
+        }
+
+        // Hide document detected indicator
+        function hideDocumentDetected() {
+            documentDetected.style.opacity = '0';
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Capture button
+            document.getElementById('captureBtn').addEventListener('click', captureDocument);
+            
+            // Flash toggle
+            document.getElementById('flashToggle').addEventListener('click', toggleFlash);
+            
+            // Camera switch
+            document.getElementById('cameraSwitchBtn').addEventListener('click', switchCamera);
+            
+            // Upload button
+            document.getElementById('uploadBtn').addEventListener('click', showUploadArea);
+            
+            // Gallery button
+            document.getElementById('galleryBtn').addEventListener('click', openGallery);
+            
+            // Settings button
+            document.getElementById('settingsBtn').addEventListener('click', showSettings);
+            
+            // Close upload area
+            document.getElementById('closeUploadBtn').addEventListener('click', hideUploadArea);
+            
+            // File input
+            document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+            document.getElementById('browseBtn').addEventListener('click', () => {
+                document.getElementById('fileInput').click();
+            });
+            
+            // Drag and drop
+            const dropZone = document.getElementById('dropZone');
+            dropZone.addEventListener('dragover', handleDragOver);
+            dropZone.addEventListener('drop', handleDrop);
+            
+            // Preview controls
+            document.getElementById('retakeBtn').addEventListener('click', retakePhoto);
+            document.getElementById('processBtn').addEventListener('click', processDocument);
+            
+            // Enhancement controls
+            document.getElementById('brightnessSlider').addEventListener('input', adjustBrightness);
+            document.getElementById('rotateLeftBtn').addEventListener('click', () => rotateImage(-90));
+            document.getElementById('rotateRightBtn').addEventListener('click', () => rotateImage(90));
+            document.getElementById('autoCropToggle').addEventListener('change', toggleAutoCrop);
+            
+            // Settings modal
+            document.getElementById('closeSettingsBtn').addEventListener('click', hideSettings);
+            document.getElementById('settingsModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('settingsModal')) {
+                    hideSettings();
+                }
+            });
+        }
+
+        // Capture document
+        async function captureDocument() {
+            if (isProcessing) return;
+            
+            try {
+                // Show capture animation
+                const captureRing = document.getElementById('captureRing');
+                captureRing.style.opacity = '1';
+                captureRing.style.transform = 'scale(1)';
+                
+                setTimeout(() => {
+                    captureRing.style.opacity = '0';
+                    captureRing.style.transform = 'scale(1.1)';
+                }, 300);
+                
+                // Play capture sound
+                if (document.getElementById('soundToggle').checked) {
+                    playShutterSound();
+                }
+                
+                // Capture image from video
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                
+                canvas.width = cameraPreview.videoWidth;
+                canvas.height = cameraPreview.videoHeight;
+                
+                ctx.drawImage(cameraPreview, 0, 0);
+                
+                // Convert to blob
+                canvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    showPreview(url);
+                }, 'image/jpeg', 0.9);
+                
+                // Voice feedback
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance('Document captured. Review and process.');
+                    speechSynthesis.speak(utterance);
+                }
+                
+            } catch (error) {
+                console.error('Error capturing document:', error);
+                showError('Failed to capture document. Please try again.');
+            }
+        }
+
+        // Toggle flash
+        function toggleFlash() {
+            flashEnabled = !flashEnabled;
+            const flashIcon = document.getElementById('flashIcon');
+            
+            if (flashEnabled) {
+                flashIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" fill="currentColor"></path>
+                `;
+                // Apply flash effect to video
+                cameraPreview.style.filter = 'brightness(1.5)';
+            } else {
+                flashIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                `;
+                cameraPreview.style.filter = 'brightness(1)';
+            }
+        }
+
+        // Switch camera
+        async function switchCamera() {
+            try {
+                facingMode = facingMode === 'environment' ? 'user' : 'environment';
+                
+                // Stop current stream
+                if (currentStream) {
+                    currentStream.getTracks().forEach(track => track.stop());
+                }
+                
+                // Start new stream with switched camera
+                await initializeCamera();
+                
+            } catch (error) {
+                console.error('Error switching camera:', error);
+                showError('Failed to switch camera. Please try again.');
+            }
+        }
+
+        // Show upload area
+        function showUploadArea() {
+            cameraContainer.classList.add('hidden');
+            uploadArea.classList.remove('hidden');
+        }
+
+        // Hide upload area
+        function hideUploadArea() {
+            uploadArea.classList.add('hidden');
+            cameraContainer.classList.remove('hidden');
+        }
+
+        // Handle file selection
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            if (files.length > 0) {
+                processUploadedFile(files[0]);
+            }
+        }
+
+        // Handle drag over
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.currentTarget.classList.add('border-primary-500', 'bg-primary-50');
+        }
+
+        // Handle drop
+        function handleDrop(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('border-primary-500', 'bg-primary-50');
+            
+            const files = event.dataTransfer.files;
+            if (files.length > 0) {
+                processUploadedFile(files[0]);
+            }
+        }
+
+        // Process uploaded file
+        function processUploadedFile(file) {
+            if (!file.type.startsWith('image/') && file.type !== 'application/pdf') {
+                showError('Please select an image or PDF file.');
+                return;
+            }
+            
+            if (file.size > 10 * 1024 * 1024) { // 10MB limit
+                showError('File size must be less than 10MB.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                showPreview(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Show preview
+        function showPreview(imageUrl) {
+            previewImage.src = imageUrl;
+            uploadArea.classList.add('hidden');
+            cameraContainer.classList.add('hidden');
+            previewArea.classList.remove('hidden');
+            
+            // Reset enhancements
+            currentRotation = 0;
+            currentBrightness = 100;
+            document.getElementById('brightnessSlider').value = 100;
+            applyImageEnhancements();
+        }
+
+        // Retake photo
+        function retakePhoto() {
+            previewArea.classList.add('hidden');
+            cameraContainer.classList.remove('hidden');
+            
+            // Clear preview image
+            previewImage.src = '';
+        }
+
+        // Adjust brightness
+        function adjustBrightness(event) {
+            currentBrightness = event.target.value;
+            applyImageEnhancements();
+        }
+
+        // Rotate image
+        function rotateImage(degrees) {
+            currentRotation += degrees;
+            if (currentRotation >= 360) currentRotation -= 360;
+            if (currentRotation < 0) currentRotation += 360;
+            applyImageEnhancements();
+        }
+
+        // Apply image enhancements
+        function applyImageEnhancements() {
+            const brightness = currentBrightness / 100;
+            previewImage.style.filter = brightness(${brightness});
+            previewImage.style.transform = rotate(${currentRotation}deg);
+        }
+
+        // Toggle auto crop
+        function toggleAutoCrop(event) {
+            const cropOverlay = document.getElementById('cropOverlay');
+            if (event.target.checked) {
+                cropOverlay.classList.add('hidden');
+            } else {
+                cropOverlay.classList.remove('hidden');
+                // Show manual crop interface
+                initializeCropInterface();
+            }
+        }
+
+        // Initialize crop interface
+        function initializeCropInterface() {
+            // Simplified crop interface - would need more complex implementation for production
+            const cropBox = document.getElementById('cropBox');
+            const imageRect = previewImage.getBoundingClientRect();
+            
+            // Set initial crop box size and position
+            const cropWidth = imageRect.width * 0.8;
+            const cropHeight = imageRect.height * 0.8;
+            const cropX = (imageRect.width - cropWidth) / 2;
+            const cropY = (imageRect.height - cropHeight) / 2;
+            
+            cropBox.style.width = cropWidth + 'px';
+            cropBox.style.height = cropHeight + 'px';
+            cropBox.style.left = cropX + 'px';
+            cropBox.style.top = cropY + 'px';
+        }
+
+        // Process document
+        async function processDocument() {
+            if (isProcessing) return;
+            
+            isProcessing = true;
+            processingOverlay.classList.remove('hidden');
+            
+            // Simulate OCR processing with progress
+            let progress = 0;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                progressBar.style.width = progress + '%';
+                progressText.textContent = Math.round(progress) + '% Complete';
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    setTimeout(() => {
+                        // Voice feedback
+                        if ('speechSynthesis' in window) {
+                            const utterance = new SpeechSynthesisUtterance('Document processed successfully. Redirecting to results.');
+                            speechSynthesis.speak(utterance);
+                        }
+                        
+                        // Redirect to OCR results
+                        window.location.href = 'ocr_results.html';
+                    }, 1000);
+                }
+            }, 200);
+        }
+
+        // Open gallery
+        function openGallery() {
+            // Simulate gallery opening
+            document.getElementById('fileInput').click();
+        }
+
+        // Show settings
+        function showSettings() {
+            settingsModal.classList.remove('hidden');
+            settingsModal.querySelector('.action-sheet').classList.add('animate-slide-up');
+        }
+
+        // Hide settings
+        function hideSettings() {
+            settingsModal.classList.add('hidden');
+        }
+
+        // Play shutter sound
+        function playShutterSound() {
+            // Create audio context for shutter sound
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.1);
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } catch (error) {
+                console.log('Audio context not supported');
+            }
+        }
+
+        // Show camera error
+        function showCameraError(error) {
+            const errorMessage = error.name === 'NotAllowedError' 
+                ? 'Camera access denied. Please allow camera permissions and refresh the page.'
+                : 'Camera not available. Please check your device settings.';
+            
+            cameraContainer.innerHTML = `
+                <div class="flex items-center justify-center h-full bg-secondary-100">
+                    <div class="text-center p-8">
+                        <svg class="w-16 h-16 text-secondary-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        </svg>
+                        <h3 class="text-lg font-semibold text-text-primary mb-2">Camera Error</h3>
+                        <p class="text-secondary-600 mb-4">${errorMessage}</p>
+                        <button onclick="location.reload()" class="btn-primary px-6 py-2">
+                            Retry
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Show error message
+        function showError(message) {
+            // Create toast notification
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 left-4 right-4 bg-error-600 text-white p-4 rounded-lg shadow-lg z-70 animate-slide-up';
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+            }
+        });
+
+        // Handle orientation changes
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                if (currentStream) {
+                    // Restart camera to adjust to new orientation
+                    initializeCamera();
+                }
+            }, 500);
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (event) => {
+            if (event.code === 'Space' && !previewArea.classList.contains('hidden')) {
+                event.preventDefault();
+                processDocument();
+            } else if (event.code === 'Space' && !cameraContainer.classList.contains('hidden')) {
+                event.preventDefault();
+                captureDocument();
+            } else if (event.code === 'Escape') {
+                if (!settingsModal.classList.contains('hidden')) {
+                    hideSettings();
+                } else if (!uploadArea.classList.contains('hidden')) {
+                    hideUploadArea();
+                } else if (!previewArea.classList.contains('hidden')) {
+                    retakePhoto();
+                }
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

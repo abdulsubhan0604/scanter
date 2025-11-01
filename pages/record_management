@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Management - Scanter</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fscanter1886back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Header -->
+    <header class="bg-surface shadow-sm border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo and Navigation -->
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-xl font-semibold text-text-primary">Scanter</h1>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="dashboard.html" class="text-secondary-600 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">
+                            Dashboard
+                        </a>
+                        <a href="document_scanner.html" class="text-secondary-600 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">
+                            Scanner
+                        </a>
+                        <a href="ocr_results.html" class="text-secondary-600 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">
+                            OCR Results
+                        </a>
+                        <a href="record_management.html" class="bg-primary-50 text-primary border-b-2 border-primary px-3 py-2 rounded-md text-sm font-medium">
+                            Records
+                        </a>
+                        <a href="admin_panel.html" class="text-secondary-600 hover:text-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">
+                            Admin
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden sm:flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                            <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <span class="text-sm font-medium text-text-primary" id="userEmail">admin@college.edu</span>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-md text-secondary-600 hover:text-primary hover:bg-secondary-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="dashboard.html" class="block px-3 py-2 rounded-md text-base font-medium text-secondary-600 hover:text-primary hover:bg-secondary-100">
+                    Dashboard
+                </a>
+                <a href="document_scanner.html" class="block px-3 py-2 rounded-md text-base font-medium text-secondary-600 hover:text-primary hover:bg-secondary-100">
+                    Scanner
+                </a>
+                <a href="ocr_results.html" class="block px-3 py-2 rounded-md text-base font-medium text-secondary-600 hover:text-primary hover:bg-secondary-100">
+                    OCR Results
+                </a>
+                <a href="record_management.html" class="block px-3 py-2 rounded-md text-base font-medium bg-primary-50 text-primary">
+                    Records
+                </a>
+                <a href="admin_panel.html" class="block px-3 py-2 rounded-md text-base font-medium text-secondary-600 hover:text-primary hover:bg-secondary-100">
+                    Admin
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="text-2xl font-semibold text-text-primary mb-2">Record Management</h2>
+                    <p class="text-secondary-600">Manage and review all processed documents with advanced filtering and bulk operations</p>
+                </div>
+                <div class="mt-4 sm:mt-0 flex space-x-3">
+                    <button id="exportBtn" class="btn-secondary flex items-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span>Export</span>
+                    </button>
+                    <button id="bulkActionsBtn" class="btn-primary flex items-center space-x-2" disabled>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        <span>Bulk Actions</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="card mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <!-- Search -->
+                <div>
+                    <label for="searchInput" class="block text-sm font-medium text-text-primary mb-2">Search Records</label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="input-field pl-10"
+                            placeholder="Search by name, roll number..."
+                        >
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Filter -->
+                <div>
+                    <label for="statusFilter" class="block text-sm font-medium text-text-primary mb-2">Status</label>
+                    <select id="statusFilter" class="input-field">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <!-- Date Range -->
+                <div>
+                    <label for="dateFrom" class="block text-sm font-medium text-text-primary mb-2">Date From</label>
+                    <input type="date" id="dateFrom" class="input-field">
+                </div>
+
+                <div>
+                    <label for="dateTo" class="block text-sm font-medium text-text-primary mb-2">Date To</label>
+                    <input type="date" id="dateTo" class="input-field">
+                </div>
+            </div>
+
+            <!-- Accuracy Threshold -->
+            <div class="mb-4">
+                <label for="accuracySlider" class="block text-sm font-medium text-text-primary mb-2">
+                    Minimum Accuracy: <span id="accuracyValue">0</span>%
+                </label>
+                <input 
+                    type="range" 
+                    id="accuracySlider" 
+                    min="0" 
+                    max="100" 
+                    value="0" 
+                    class="w-full h-2 bg-secondary-200 rounded-lg appearance-none cursor-pointer slider"
+                >
+            </div>
+
+            <!-- Filter Actions -->
+            <div class="flex flex-wrap gap-3">
+                <button id="applyFilters" class="btn-primary">Apply Filters</button>
+                <button id="resetFilters" class="btn-secondary">Reset</button>
+                <div class="flex items-center space-x-2 text-sm text-secondary-600">
+                    <span>Results:</span>
+                    <span id="resultCount" class="font-medium">0</span>
+                    <span>records</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Table View -->
+        <div class="hidden lg:block card overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-border">
+                    <thead class="bg-secondary-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left">
+                                <input type="checkbox" id="selectAll" class="h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider cursor-pointer hover:bg-secondary-100" data-sort="rollNumber">
+                                <div class="flex items-center space-x-1">
+                                    <span>Roll Number</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path>
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider cursor-pointer hover:bg-secondary-100" data-sort="name">
+                                <div class="flex items-center space-x-1">
+                                    <span>Student Name</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path>
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider cursor-pointer hover:bg-secondary-100" data-sort="documentType">
+                                <div class="flex items-center space-x-1">
+                                    <span>Document Type</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path>
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider cursor-pointer hover:bg-secondary-100" data-sort="processedDate">
+                                <div class="flex items-center space-x-1">
+                                    <span>Processed Date</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path>
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider cursor-pointer hover:bg-secondary-100" data-sort="accuracy">
+                                <div class="flex items-center space-x-1">
+                                    <span>Accuracy</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path>
+                                    </svg>
+                                </div>
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-secondary-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTableBody" class="bg-surface divide-y divide-border">
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Mobile Card View -->
+        <div class="lg:hidden space-y-4" id="mobileRecords">
+            <!-- Mobile cards will be populated by JavaScript -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-between">
+            <div class="flex items-center space-x-2 text-sm text-secondary-600 mb-4 sm:mb-0">
+                <span>Show</span>
+                <select id="pageSize" class="border border-border rounded px-2 py-1 text-sm">
+                    <option value="10">10</option>
+                    <option value="25" selected>25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+                <span>per page</span>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <button id="prevPage" class="px-3 py-2 text-sm font-medium text-secondary-600 bg-surface border border-border rounded-md hover:bg-secondary-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Previous
+                </button>
+                <div id="pageNumbers" class="flex space-x-1">
+                    <!-- Page numbers will be populated by JavaScript -->
+                </div>
+                <button id="nextPage" class="px-3 py-2 text-sm font-medium text-secondary-600 bg-surface border border-border rounded-md hover:bg-secondary-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Next
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-surface rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div class="px-6 py-4 border-b border-border">
+                <h3 class="text-lg font-semibold text-text-primary">Export Records</h3>
+            </div>
+            <div class="px-6 py-4">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Export Format</label>
+                        <select id="exportFormat" class="input-field">
+                            <option value="csv">CSV</option>
+                            <option value="excel">Excel</option>
+                            <option value="pdf">PDF</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Include Fields</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                                <span class="ml-2 text-sm text-secondary-600">Roll Number</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                                <span class="ml-2 text-sm text-secondary-600">Student Name</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                                <span class="ml-2 text-sm text-secondary-600">Document Type</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                                <span class="ml-2 text-sm text-secondary-600">Status</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                                <span class="ml-2 text-sm text-secondary-600">Accuracy Score</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-border flex justify-end space-x-3">
+                <button id="cancelExport" class="btn-secondary">Cancel</button>
+                <button id="confirmExport" class="btn-primary">Export</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Actions Modal -->
+    <div id="bulkModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-surface rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div class="px-6 py-4 border-b border-border">
+                <h3 class="text-lg font-semibold text-text-primary">Bulk Actions</h3>
+            </div>
+            <div class="px-6 py-4">
+                <p class="text-secondary-600 mb-4">
+                    <span id="selectedCount">0</span> records selected. Choose an action:
+                </p>
+                <div class="space-y-3">
+                    <button id="bulkApprove" class="w-full btn-primary flex items-center justify-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span>Approve Selected</span>
+                    </button>
+                    <button id="bulkReject" class="w-full bg-error-500 text-white px-4 py-2 rounded-md font-medium hover:bg-error-600 flex items-center justify-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                        <span>Reject Selected</span>
+                    </button>
+                    <button id="bulkDelete" class="w-full bg-error-600 text-white px-4 py-2 rounded-md font-medium hover:bg-error-700 flex items-center justify-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                        <span>Delete Selected</span>
+                    </button>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-border flex justify-end">
+                <button id="cancelBulk" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock data for records
+        const mockRecords = [
+            {
+                id: 1,
+                rollNumber: 'CS2021001',
+                name: 'Sarah Johnson',
+                documentType: 'Mark Sheet',
+                processedDate: '2025-10-28',
+                status: 'approved',
+                accuracy: 95,
+                marks: 'A+ Grade',
+                remarks: 'Excellent performance'
+            },
+            {
+                id: 2,
+                rollNumber: 'CS2021002',
+                name: 'Michael Chen',
+                documentType: 'Admission Form',
+                processedDate: '2025-10-27',
+                status: 'pending',
+                accuracy: 88,
+                marks: 'N/A',
+                remarks: 'Pending verification'
+            },
+            {
+                id: 3,
+                rollNumber: 'CS2021003',
+                name: 'Emily Rodriguez',
+                documentType: 'Mark Sheet',
+                processedDate: '2025-10-26',
+                status: 'approved',
+                accuracy: 92,
+                marks: 'A Grade',
+                remarks: 'Good performance'
+            },
+            {
+                id: 4,
+                rollNumber: 'CS2021004',
+                name: 'David Kim',
+                documentType: 'ID Card',
+                processedDate: '2025-10-25',
+                status: 'rejected',
+                accuracy: 65,
+                marks: 'N/A',
+                remarks: 'Poor image quality'
+            },
+            {
+                id: 5,
+                rollNumber: 'CS2021005',
+                name: 'Lisa Thompson',
+                documentType: 'Mark Sheet',
+                processedDate: '2025-10-24',
+                status: 'approved',
+                accuracy: 97,
+                marks: 'A+ Grade',
+                remarks: 'Outstanding results'
+            },
+            {
+                id: 6,
+                rollNumber: 'CS2021006',
+                name: 'James Wilson',
+                documentType: 'Admission Form',
+                processedDate: '2025-10-23',
+                status: 'pending',
+                accuracy: 83,
+                marks: 'N/A',
+                remarks: 'Under review'
+            },
+            {
+                id: 7,
+                rollNumber: 'CS2021007',
+                name: 'Maria Garcia',
+                documentType: 'Mark Sheet',
+                processedDate: '2025-10-22',
+                status: 'approved',
+                accuracy: 89,
+                marks: 'B+ Grade',
+                remarks: 'Good academic record'
+            },
+            {
+                id: 8,
+                rollNumber: 'CS2021008',
+                name: 'Robert Brown',
+                documentType: 'ID Card',
+                processedDate: '2025-10-21',
+                status: 'approved',
+                accuracy: 94,
+                marks: 'N/A',
+                remarks: 'Valid identification'
+            }
+        ];
+
+        let filteredRecords = [...mockRecords];
+        let selectedRecords = new Set();
+        let currentPage = 1;
+        let pageSize = 25;
+        let sortField = '';
+        let sortDirection = 'asc';
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set user email from localStorage
+            const userEmail = localStorage.getItem('userEmail') || 'admin@college.edu';
+            document.getElementById('userEmail').textContent = userEmail;
+
+            // Set default date range (last 30 days)
+            const today = new Date();
+            const thirtyDaysAgo = new Date(today.getTime() - (30 * 24 * 60 * 60 * 1000));
+            document.getElementById('dateTo').value = today.toISOString().split('T')[0];
+            document.getElementById('dateFrom').value = thirtyDaysAgo.toISOString().split('T')[0];
+
+            renderRecords();
+            updateResultCount();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Mobile menu toggle
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobileMenu');
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Search input
+            document.getElementById('searchInput').addEventListener('input', debounce(applyFilters, 300));
+
+            // Filter controls
+            document.getElementById('statusFilter').addEventListener('change', applyFilters);
+            document.getElementById('dateFrom').addEventListener('change', applyFilters);
+            document.getElementById('dateTo').addEventListener('change', applyFilters);
+            
+            // Accuracy slider
+            const accuracySlider = document.getElementById('accuracySlider');
+            accuracySlider.addEventListener('input', function() {
+                document.getElementById('accuracyValue').textContent = this.value;
+            });
+            accuracySlider.addEventListener('change', applyFilters);
+
+            // Filter buttons
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', resetFilters);
+
+            // Export functionality
+            document.getElementById('exportBtn').addEventListener('click', function() {
+                document.getElementById('exportModal').classList.remove('hidden');
+            });
+            document.getElementById('cancelExport').addEventListener('click', function() {
+                document.getElementById('exportModal').classList.add('hidden');
+            });
+            document.getElementById('confirmExport').addEventListener('click', handleExport);
+
+            // Bulk actions
+            document.getElementById('bulkActionsBtn').addEventListener('click', function() {
+                document.getElementById('selectedCount').textContent = selectedRecords.size;
+                document.getElementById('bulkModal').classList.remove('hidden');
+            });
+            document.getElementById('cancelBulk').addEventListener('click', function() {
+                document.getElementById('bulkModal').classList.add('hidden');
+            });
+
+            // Bulk action buttons
+            document.getElementById('bulkApprove').addEventListener('click', () => handleBulkAction('approved'));
+            document.getElementById('bulkReject').addEventListener('click', () => handleBulkAction('rejected'));
+            document.getElementById('bulkDelete').addEventListener('click', () => handleBulkAction('delete'));
+
+            // Select all checkbox
+            document.getElementById('selectAll').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('input[name="recordSelect"]');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                    if (this.checked) {
+                        selectedRecords.add(parseInt(checkbox.value));
+                    } else {
+                        selectedRecords.delete(parseInt(checkbox.value));
+                    }
+                });
+                updateBulkActionsButton();
+            });
+
+            // Table sorting
+            document.querySelectorAll('[data-sort]').forEach(header => {
+                header.addEventListener('click', function() {
+                    const field = this.dataset.sort;
+                    if (sortField === field) {
+                        sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        sortField = field;
+                        sortDirection = 'asc';
+                    }
+                    sortRecords();
+                    renderRecords();
+                });
+            });
+
+            // Pagination
+            document.getElementById('pageSize').addEventListener('change', function() {
+                pageSize = parseInt(this.value);
+                currentPage = 1;
+                renderRecords();
+            });
+
+            document.getElementById('prevPage').addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderRecords();
+                }
+            });
+
+            document.getElementById('nextPage').addEventListener('click', function() {
+                const totalPages = Math.ceil(filteredRecords.length / pageSize);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderRecords();
+                }
+            });
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+            const minAccuracy = parseInt(document.getElementById('accuracySlider').value);
+
+            filteredRecords = mockRecords.filter(record => {
+                // Search filter
+                const matchesSearch = !searchTerm || 
+                    record.name.toLowerCase().includes(searchTerm) ||
+                    record.rollNumber.toLowerCase().includes(searchTerm) ||
+                    record.documentType.toLowerCase().includes(searchTerm);
+
+                // Status filter
+                const matchesStatus = !statusFilter || record.status === statusFilter;
+
+                // Date filter
+                const recordDate = new Date(record.processedDate);
+                const matchesDateFrom = !dateFrom || recordDate >= new Date(dateFrom);
+                const matchesDateTo = !dateTo || recordDate <= new Date(dateTo);
+
+                // Accuracy filter
+                const matchesAccuracy = record.accuracy >= minAccuracy;
+
+                return matchesSearch && matchesStatus && matchesDateFrom && matchesDateTo && matchesAccuracy;
+            });
+
+            currentPage = 1;
+            sortRecords();
+            renderRecords();
+            updateResultCount();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('dateFrom').value = '';
+            document.getElementById('dateTo').value = '';
+            document.getElementById('accuracySlider').value = '0';
+            document.getElementById('accuracyValue').textContent = '0';
+            
+            filteredRecords = [...mockRecords];
+            currentPage = 1;
+            renderRecords();
+            updateResultCount();
+        }
+
+        function sortRecords() {
+            if (!sortField) return;
+
+            filteredRecords.sort((a, b) => {
+                let aValue = a[sortField];
+                let bValue = b[sortField];
+
+                // Handle different data types
+                if (sortField === 'processedDate') {
+                    aValue = new Date(aValue);
+                    bValue = new Date(bValue);
+                } else if (sortField === 'accuracy') {
+                    aValue = parseInt(aValue);
+                    bValue = parseInt(bValue);
+                } else {
+                    aValue = aValue.toString().toLowerCase();
+                    bValue = bValue.toString().toLowerCase();
+                }
+
+                if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
+                if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        function renderRecords() {
+            const startIndex = (currentPage - 1) * pageSize;
+            const endIndex = startIndex + pageSize;
+            const pageRecords = filteredRecords.slice(startIndex, endIndex);
+
+            // Render desktop table
+            renderDesktopTable(pageRecords);
+            
+            // Render mobile cards
+            renderMobileCards(pageRecords);
+            
+            // Update pagination
+            updatePagination();
+        }
+
+        function renderDesktopTable(records) {
+            const tbody = document.getElementById('recordsTableBody');
+            tbody.innerHTML = '';
+
+            records.forEach(record => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-secondary-50';
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <input type="checkbox" name="recordSelect" value="${record.id}" class="h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-text-primary">${record.rollNumber}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-text-primary">${record.name}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-secondary-600">${record.documentType}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-secondary-600">${formatDate(record.processedDate)}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="status-${record.status}">${capitalizeFirst(record.status)}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <div class="text-sm font-medium text-text-primary">${record.accuracy}%</div>
+                            <div class="ml-2 w-16 bg-secondary-200 rounded-full h-2">
+                                <div class="bg-${getAccuracyColor(record.accuracy)} h-2 rounded-full" style="width: ${record.accuracy}%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <div class="flex space-x-2">
+                            <button onclick="viewRecord(${record.id})" class="text-primary hover:text-primary-700" title="View Details">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                            <button onclick="editRecord(${record.id})" class="text-secondary-600 hover:text-secondary-800" title="Edit Record">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                            </button>
+                            <button onclick="auditTrail(${record.id})" class="text-secondary-600 hover:text-secondary-800" title="Audit Trail">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+
+            // Add event listeners for checkboxes
+            document.querySelectorAll('input[name="recordSelect"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const recordId = parseInt(this.value);
+                    if (this.checked) {
+                        selectedRecords.add(recordId);
+                    } else {
+                        selectedRecords.delete(recordId);
+                    }
+                    updateBulkActionsButton();
+                });
+            });
+        }
+
+        function renderMobileCards(records) {
+            const container = document.getElementById('mobileRecords');
+            container.innerHTML = '';
+
+            records.forEach(record => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                card.innerHTML = `
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" name="mobileRecordSelect" value="${record.id}" class="h-4 w-4 text-primary focus:ring-primary-500 border-border rounded">
+                            <div>
+                                <h3 class="text-lg font-semibold text-text-primary">${record.name}</h3>
+                                <p class="text-sm text-secondary-600">${record.rollNumber}</p>
+                            </div>
+                        </div>
+                        <span class="status-${record.status}">${capitalizeFirst(record.status)}</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-xs text-secondary-500 uppercase tracking-wider">Document Type</p>
+                            <p class="text-sm font-medium text-text-primary">${record.documentType}</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-secondary-500 uppercase tracking-wider">Processed Date</p>
+                            <p class="text-sm font-medium text-text-primary">${formatDate(record.processedDate)}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs text-secondary-500 uppercase tracking-wider mb-1">Accuracy Score</p>
+                        <div class="flex items-center space-x-2">
+                            <div class="flex-1 bg-secondary-200 rounded-full h-2">
+                                <div class="bg-${getAccuracyColor(record.accuracy)} h-2 rounded-full" style="width: ${record.accuracy}%"></div>
+                            </div>
+                            <span class="text-sm font-medium text-text-primary">${record.accuracy}%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-2">
+                        <button onclick="viewRecord(${record.id})" class="btn-secondary text-sm py-1 px-3">View</button>
+                        <button onclick="editRecord(${record.id})" class="btn-secondary text-sm py-1 px-3">Edit</button>
+                        <button onclick="auditTrail(${record.id})" class="btn-secondary text-sm py-1 px-3">Audit</button>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+
+            // Add event listeners for mobile checkboxes
+            document.querySelectorAll('input[name="mobileRecordSelect"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const recordId = parseInt(this.value);
+                    if (this.checked) {
+                        selectedRecords.add(recordId);
+                    } else {
+                        selectedRecords.delete(recordId);
+                    }
+                    updateBulkActionsButton();
+                });
+            });
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredRecords.length / pageSize);
+            const prevBtn = document.getElementById('prevPage');
+            const nextBtn = document.getElementById('nextPage');
+            const pageNumbers = document.getElementById('pageNumbers');
+
+            // Update button states
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+
+            // Generate page numbers
+            pageNumbers.innerHTML = '';
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+            if (endPage - startPage < maxVisiblePages - 1) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.textContent = i;
+                pageBtn.className = `px-3 py-2 text-sm font-medium rounded-md ${
+                    i === currentPage 
+                        ? 'bg-primary text-white' 
+                        : 'text-secondary-600 bg-surface border border-border hover:bg-secondary-50'
+                }`;
+                pageBtn.addEventListener('click', function() {
+                    currentPage = i;
+                    renderRecords();
+                });
+                pageNumbers.appendChild(pageBtn);
+            }
+        }
+
+        function updateResultCount() {
+            document.getElementById('resultCount').textContent = filteredRecords.length;
+        }
+
+        function updateBulkActionsButton() {
+            const bulkBtn = document.getElementById('bulkActionsBtn');
+            bulkBtn.disabled = selectedRecords.size === 0;
+            
+            if (selectedRecords.size > 0) {
+                bulkBtn.classList.remove('opacity-50');
+            } else {
+                bulkBtn.classList.add('opacity-50');
+            }
+        }
+
+        function handleExport() {
+            const format = document.getElementById('exportFormat').value;
+            const checkboxes = document.querySelectorAll('#exportModal input[type="checkbox"]:checked');
+            const fields = Array.from(checkboxes).map(cb => cb.nextElementSibling.textContent);
+            
+            // Simulate export
+            alert(Exporting ${filteredRecords.length} records as ${format.toUpperCase()} with fields: ${fields.join(', ')});
+            document.getElementById('exportModal').classList.add('hidden');
+        }
+
+        function handleBulkAction(action) {
+            const count = selectedRecords.size;
+            let message = '';
+            
+            switch(action) {
+                case 'approved':
+                    message = ${count} records have been approved.;
+                    break;
+                case 'rejected':
+                    message = ${count} records have been rejected.;
+                    break;
+                case 'delete':
+                    message = ${count} records have been deleted.;
+                    break;
+            }
+            
+            // Simulate bulk action
+            alert(message);
+            selectedRecords.clear();
+            updateBulkActionsButton();
+            document.getElementById('bulkModal').classList.add('hidden');
+            
+            // Uncheck all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        }
+
+        // Action functions
+        function viewRecord(id) {
+            window.location.href = ocr_results.html?id=${id};
+        }
+
+        function editRecord(id) {
+            window.location.href = ocr_results.html?id=${id}&edit=true;
+        }
+
+        function auditTrail(id) {
+            alert(Viewing audit trail for record ID: ${id});
+        }
+
+        // Utility functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        function getAccuracyColor(accuracy) {
+            if (accuracy >= 90) return 'success-500';
+            if (accuracy >= 70) return 'warning-500';
+            return 'error-500';
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

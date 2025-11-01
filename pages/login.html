@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Scanter</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fscanter1886back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-surface shadow-sm border-b border-border">
+            <div class="max-w-md mx-auto px-4 py-4">
+                <div class="flex items-center justify-center">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-xl font-semibold text-text-primary">Scanter</h1>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex items-center justify-center px-4 py-8">
+            <div class="w-full max-w-md">
+                <!-- Welcome Section -->
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-semibold text-text-primary mb-2">Welcome Back</h2>
+                    <p class="text-secondary-600">Sign in to access your document scanning dashboard</p>
+                </div>
+
+                <!-- Login Form -->
+                <div class="card">
+                    <form id="loginForm" class="space-y-6">
+                        <!-- Email Field -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-text-primary mb-2">
+                                Email Address
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email"
+                                    class="input-field pl-10"
+                                    placeholder="admin@college.edu"
+                                    required
+                                    autocomplete="email"
+                                >
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div id="emailError" class="mt-1 text-sm text-error-600 hidden"></div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-text-primary mb-2">
+                                Password
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password"
+                                    class="input-field pl-10 pr-10"
+                                    placeholder="Enter your password"
+                                    required
+                                    autocomplete="current-password"
+                                >
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <svg class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                    </svg>
+                                </div>
+                                <button 
+                                    type="button" 
+                                    id="togglePassword"
+                                    class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                >
+                                    <svg id="eyeIcon" class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="passwordError" class="mt-1 text-sm text-error-600 hidden"></div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input 
+                                    id="remember" 
+                                    name="remember" 
+                                    type="checkbox" 
+                                    class="h-4 w-4 text-primary focus:ring-primary-500 border-border rounded"
+                                >
+                                <label for="remember" class="ml-2 block text-sm text-secondary-600">
+                                    Remember me
+                                </label>
+                            </div>
+                            <div class="text-sm">
+                                <a href="javascript:void(0)" class="font-medium text-primary hover:text-primary-700 transition-colors">
+                                    Forgot password?
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Sign In Button -->
+                        <button 
+                            type="submit" 
+                            id="signInBtn"
+                            class="w-full btn-primary py-3 text-base font-medium min-h-[48px] flex items-center justify-center space-x-2"
+                        >
+                            <span id="signInText">Sign In</span>
+                            <div id="loadingSpinner" class="hidden">
+                                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </div>
+                        </button>
+
+                        <!-- Error Message -->
+                        <div id="loginError" class="hidden bg-error-50 border border-error-200 text-error-700 px-4 py-3 rounded-md text-sm">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span id="loginErrorText">Invalid credentials. Please try again.</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Security Badges -->
+                <div class="mt-8 text-center">
+                    <div class="flex items-center justify-center space-x-4 mb-4">
+                        <div class="flex items-center space-x-2 text-sm text-secondary-600">
+                            <svg class="w-4 h-4 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>SSL Secured</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm text-secondary-600">
+                            <svg class="w-4 h-4 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Verified</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-secondary-500">
+                        Protected by enterprise-grade security
+                    </p>
+                </div>
+
+                <!-- Demo Credentials -->
+                <div class="mt-6 p-4 bg-secondary-50 rounded-lg border border-secondary-200">
+                    <h3 class="text-sm font-medium text-secondary-700 mb-2">Demo Credentials</h3>
+                    <div class="space-y-1 text-sm text-secondary-600">
+                        <p><strong>Admin:</strong> admin@college.edu / admin123</p>
+                        <p><strong>Staff:</strong> staff@college.edu / staff123</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-surface border-t border-border py-4">
+            <div class="max-w-md mx-auto px-4 text-center">
+                <p class="text-sm text-secondary-500">
+                    © 2025 Scanter. All Rights Reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Navigation Menu (Hidden by default, shown after login) -->
+    <nav id="navigationMenu" class="hidden">
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="document_scanner.html">Document Scanner</a></li>
+            <li><a href="ocr_results.html">OCR Results</a></li>
+            <li><a href="record_management.html">Record Management</a></li>
+            <li><a href="admin_panel.html">Admin Panel</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>
+                `;
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                `;
+            }
+        });
+
+        // Form validation and submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const signInBtn = document.getElementById('signInBtn');
+            const signInText = document.getElementById('signInText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const loginError = document.getElementById('loginError');
+            
+            // Clear previous errors
+            loginError.classList.add('hidden');
+            document.getElementById('emailError').classList.add('hidden');
+            document.getElementById('passwordError').classList.add('hidden');
+            
+            // Basic validation
+            let isValid = true;
+            
+            if (!email) {
+                document.getElementById('emailError').textContent = 'Email is required';
+                document.getElementById('emailError').classList.remove('hidden');
+                isValid = false;
+            } else if (!email.includes('@')) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email';
+                document.getElementById('emailError').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            if (!password) {
+                document.getElementById('passwordError').textContent = 'Password is required';
+                document.getElementById('passwordError').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Show loading state
+            signInBtn.disabled = true;
+            signInText.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+            
+            // Simulate authentication
+            setTimeout(() => {
+                // Demo credentials check
+                const validCredentials = [
+                    { email: 'admin@college.edu', password: 'admin123' },
+                    { email: 'staff@college.edu', password: 'staff123' }
+                ];
+                
+                const isValidUser = validCredentials.some(cred => 
+                    cred.email === email && cred.password === password
+                );
+                
+                if (isValidUser) {
+                    // Success - redirect to dashboard
+                    localStorage.setItem('userEmail', email);
+                    localStorage.setItem('userRole', email.includes('admin') ? 'admin' : 'staff');
+                    
+                    // Voice feedback for accessibility
+                    if ('speechSynthesis' in window) {
+                        const utterance = new SpeechSynthesisUtterance('Login successful. Redirecting to dashboard.');
+                        speechSynthesis.speak(utterance);
+                    }
+                    
+                    window.location.href = 'dashboard.html';
+                } else {
+                    // Show error
+                    loginError.classList.remove('hidden');
+                    signInBtn.disabled = false;
+                    signInText.classList.remove('hidden');
+                    loadingSpinner.classList.add('hidden');
+                    
+                    // Voice feedback for accessibility
+                    if ('speechSynthesis' in window) {
+                        const utterance = new SpeechSynthesisUtterance('Login failed. Invalid credentials.');
+                        speechSynthesis.speak(utterance);
+                    }
+                }
+            }, 1500);
+        });
+
+        // Real-time validation
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value;
+            const emailError = document.getElementById('emailError');
+            
+            if (email && !email.includes('@')) {
+                emailError.textContent = 'Please enter a valid email address';
+                emailError.classList.remove('hidden');
+            } else {
+                emailError.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const passwordError = document.getElementById('passwordError');
+            
+            if (password.length > 0 && password.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters';
+                passwordError.classList.remove('hidden');
+            } else {
+                passwordError.classList.add('hidden');
+            }
+        });
+
+        // Auto-fill demo credentials on click
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.bg-secondary-50')) {
+                const text = e.target.textContent;
+                if (text.includes('admin@college.edu')) {
+                    document.getElementById('email').value = 'admin@college.edu';
+                    document.getElementById('password').value = 'admin123';
+                } else if (text.includes('staff@college.edu')) {
+                    document.getElementById('email').value = 'staff@college.edu';
+                    document.getElementById('password').value = 'staff123';
+                }
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

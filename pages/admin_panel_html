@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Scanter</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fscanter1886back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-surface shadow-sm border-b border-border">
+            <div class="max-w-7xl mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-xl font-semibold text-text-primary">Scanter</h1>
+                    </div>
+
+                    <!-- Navigation -->
+                    <nav class="hidden md:flex items-center space-x-6">
+                        <a href="dashboard.html" class="text-secondary-600 hover:text-primary transition-colors">Dashboard</a>
+                        <a href="document_scanner.html" class="text-secondary-600 hover:text-primary transition-colors">Scanner</a>
+                        <a href="ocr_results.html" class="text-secondary-600 hover:text-primary transition-colors">OCR Results</a>
+                        <a href="record_management.html" class="text-secondary-600 hover:text-primary transition-colors">Records</a>
+                        <a href="admin_panel.html" class="text-primary font-medium">Admin Panel</a>
+                    </nav>
+
+                    <!-- User Menu -->
+                    <div class="flex items-center space-x-4">
+                        <div class="hidden md:flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                                <span class="text-white text-sm font-medium">A</span>
+                            </div>
+                            <span class="text-sm text-secondary-600">Admin User</span>
+                        </div>
+                        <button id="mobileMenuBtn" class="md:hidden p-2 text-secondary-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-border">
+                <nav class="px-4 py-4 space-y-2">
+                    <a href="dashboard.html" class="block py-2 text-secondary-600 hover:text-primary transition-colors">Dashboard</a>
+                    <a href="document_scanner.html" class="block py-2 text-secondary-600 hover:text-primary transition-colors">Scanner</a>
+                    <a href="ocr_results.html" class="block py-2 text-secondary-600 hover:text-primary transition-colors">OCR Results</a>
+                    <a href="record_management.html" class="block py-2 text-secondary-600 hover:text-primary transition-colors">Records</a>
+                    <a href="admin_panel.html" class="block py-2 text-primary font-medium">Admin Panel</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-7xl mx-auto w-full px-4 py-6">
+            <!-- Page Header -->
+            <div class="mb-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                    <div>
+                        <h2 class="text-2xl font-semibold text-text-primary mb-2">Admin Panel</h2>
+                        <p class="text-secondary-600">System administration and oversight tools</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex items-center space-x-3">
+                        <div class="flex items-center space-x-2 text-sm text-secondary-600">
+                            <div class="w-2 h-2 bg-success-500 rounded-full"></div>
+                            <span>System Online</span>
+                        </div>
+                        <button class="btn-secondary text-sm">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4-4m0 0l-4 4m4-4v12"></path>
+                            </svg>
+                            Export Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div class="card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-secondary-600">Total Users</p>
+                            <p class="text-2xl font-semibold text-text-primary">247</p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary-50 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-secondary-600">Documents Processed</p>
+                            <p class="text-2xl font-semibold text-text-primary">1,847</p>
+                        </div>
+                        <div class="w-12 h-12 bg-accent-50 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-secondary-600">OCR Accuracy</p>
+                            <p class="text-2xl font-semibold text-text-primary">94.2%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-success-50 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-secondary-600">Error Rate</p>
+                            <p class="text-2xl font-semibold text-text-primary">2.1%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-warning-50 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabbed Interface -->
+            <div class="card">
+                <!-- Tab Navigation -->
+                <div class="border-b border-border mb-6">
+                    <nav class="flex space-x-8 overflow-x-auto">
+                        <button class="tab-btn active" data-tab="audit-logs">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Audit Logs
+                        </button>
+                        <button class="tab-btn" data-tab="user-management">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                            </svg>
+                            User Management
+                        </button>
+                        <button class="tab-btn" data-tab="system-config">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            System Config
+                        </button>
+                        <button class="tab-btn" data-tab="rollback">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                            </svg>
+                            Rollback
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Tab Content -->
+                <!-- Audit Logs Tab -->
+                <div id="audit-logs" class="tab-content active">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-text-primary mb-4 md:mb-0">Audit Logs</h3>
+                        <div class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-3">
+                            <select class="input-field text-sm">
+                                <option>All Users</option>
+                                <option>Admin Users</option>
+                                <option>Staff Users</option>
+                            </select>
+                            <select class="input-field text-sm">
+                                <option>All Actions</option>
+                                <option>Document Scan</option>
+                                <option>OCR Process</option>
+                                <option>Data Edit</option>
+                                <option>User Login</option>
+                            </select>
+                            <input type="date" class="input-field text-sm" value="2025-11-01">
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-secondary-50 border-b border-border">
+                                <tr>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-secondary-700">Timestamp</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-secondary-700">User</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-secondary-700">Action</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-secondary-700">Document ID</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-secondary-700">Status</th>
+                                    <th class="text-left py-3 px-4 text-sm font-medium text-secondary-700">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border">
+                                <tr class="hover:bg-secondary-50">
+                                    <td class="py-3 px-4 text-sm text-secondary-600">Nov 01, 2025 09:45 AM</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">admin@college.edu</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">Document Scan</td>
+                                    <td class="py-3 px-4 text-sm font-data text-secondary-600">DOC-2025-1847</td>
+                                    <td class="py-3 px-4"><span class="status-success">Success</span></td>
+                                    <td class="py-3 px-4 text-sm text-secondary-600">Student marksheet processed</td>
+                                </tr>
+                                <tr class="hover:bg-secondary-50">
+                                    <td class="py-3 px-4 text-sm text-secondary-600">Nov 01, 2025 09:32 AM</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">staff@college.edu</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">OCR Process</td>
+                                    <td class="py-3 px-4 text-sm font-data text-secondary-600">DOC-2025-1846</td>
+                                    <td class="py-3 px-4"><span class="status-success">Success</span></td>
+                                    <td class="py-3 px-4 text-sm text-secondary-600">Text extraction completed</td>
+                                </tr>
+                                <tr class="hover:bg-secondary-50">
+                                    <td class="py-3 px-4 text-sm text-secondary-600">Nov 01, 2025 09:28 AM</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">staff@college.edu</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">Data Edit</td>
+                                    <td class="py-3 px-4 text-sm font-data text-secondary-600">DOC-2025-1845</td>
+                                    <td class="py-3 px-4"><span class="status-warning">Modified</span></td>
+                                    <td class="py-3 px-4 text-sm text-secondary-600">Student name corrected</td>
+                                </tr>
+                                <tr class="hover:bg-secondary-50">
+                                    <td class="py-3 px-4 text-sm text-secondary-600">Nov 01, 2025 09:15 AM</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">admin@college.edu</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">User Login</td>
+                                    <td class="py-3 px-4 text-sm font-data text-secondary-600">-</td>
+                                    <td class="py-3 px-4"><span class="status-success">Success</span></td>
+                                    <td class="py-3 px-4 text-sm text-secondary-600">Admin panel access</td>
+                                </tr>
+                                <tr class="hover:bg-secondary-50">
+                                    <td class="py-3 px-4 text-sm text-secondary-600">Nov 01, 2025 08:47 AM</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">staff@college.edu</td>
+                                    <td class="py-3 px-4 text-sm text-text-primary">Document Scan</td>
+                                    <td class="py-3 px-4 text-sm font-data text-secondary-600">DOC-2025-1844</td>
+                                    <td class="py-3 px-4"><span class="status-error">Failed</span></td>
+                                    <td class="py-3 px-4 text-sm text-secondary-600">OCR processing error</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6 flex items-center justify-between">
+                        <p class="text-sm text-secondary-600">Showing 1-5 of 1,247 entries</p>
+                        <div class="flex items-center space-x-2">
+                            <button class="btn-secondary text-sm">Previous</button>
+                            <button class="btn-primary text-sm">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Management Tab -->
+                <div id="user-management" class="tab-content hidden">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-text-primary mb-4 md:mb-0">User Management</h3>
+                        <button class="btn-primary">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            Add User
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- User List -->
+                        <div class="lg:col-span-2">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-secondary-50 rounded-lg border border-border">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                                            <span class="text-white font-medium">A</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">Admin User</h4>
+                                            <p class="text-sm text-secondary-600">admin@college.edu</p>
+                                            <div class="flex items-center space-x-2 mt-1">
+                                                <span class="status-success text-xs">Administrator</span>
+                                                <span class="text-xs text-secondary-500">Last login: 2 hours ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="btn-secondary text-sm">Edit</button>
+                                        <button class="text-error-600 hover:text-error-700 p-2">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 bg-surface rounded-lg border border-border">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
+                                            <span class="text-white font-medium">S</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">Staff User</h4>
+                                            <p class="text-sm text-secondary-600">staff@college.edu</p>
+                                            <div class="flex items-center space-x-2 mt-1">
+                                                <span class="status-warning text-xs">Staff</span>
+                                                <span class="text-xs text-secondary-500">Last login: 1 day ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="btn-secondary text-sm">Edit</button>
+                                        <button class="text-error-600 hover:text-error-700 p-2">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 bg-surface rounded-lg border border-border">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-10 h-10 bg-secondary-400 rounded-full flex items-center justify-center">
+                                            <span class="text-white font-medium">J</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-text-primary">John Smith</h4>
+                                            <p class="text-sm text-secondary-600">john.smith@college.edu</p>
+                                            <div class="flex items-center space-x-2 mt-1">
+                                                <span class="status-warning text-xs">Staff</span>
+                                                <span class="text-xs text-secondary-500">Last login: 3 days ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="btn-secondary text-sm">Edit</button>
+                                        <button class="text-error-600 hover:text-error-700 p-2">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Form -->
+                        <div class="card">
+                            <h4 class="font-semibold text-text-primary mb-4">Add New User</h4>
+                            <form class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Full Name</label>
+                                    <input type="text" class="input-field" placeholder="Enter full name">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                                    <input type="email" class="input-field" placeholder="user@college.edu">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Role</label>
+                                    <select class="input-field">
+                                        <option>Staff</option>
+                                        <option>Administrator</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Permissions</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="mr-2" checked>
+                                            <span class="text-sm">Document Scanning</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="mr-2" checked>
+                                            <span class="text-sm">OCR Processing</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="mr-2">
+                                            <span class="text-sm">Data Approval</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="mr-2">
+                                            <span class="text-sm">Admin Access</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full btn-primary">Create User</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Configuration Tab -->
+                <div id="system-config" class="tab-content hidden">
+                    <h3 class="text-lg font-semibold text-text-primary mb-6">System Configuration</h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- OCR Settings -->
+                        <div class="card">
+                            <h4 class="font-semibold text-text-primary mb-4">OCR Settings</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Accuracy Threshold</label>
+                                    <div class="flex items-center space-x-3">
+                                        <input type="range" min="70" max="100" value="85" class="flex-1">
+                                        <span class="text-sm font-medium text-text-primary">85%</span>
+                                    </div>
+                                    <p class="text-xs text-secondary-600 mt-1">Minimum confidence level for OCR results</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Processing Language</label>
+                                    <select class="input-field">
+                                        <option>English</option>
+                                        <option>Spanish</option>
+                                        <option>French</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2" checked>
+                                        <span class="text-sm">Auto-correct common OCR errors</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Approval Workflow -->
+                        <div class="card">
+                            <h4 class="font-semibold text-text-primary mb-4">Approval Workflow</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2" checked>
+                                        <span class="text-sm">Require approval for all documents</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2">
+                                        <span class="text-sm">Auto-approve high confidence results</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Default Approver</label>
+                                    <select class="input-field">
+                                        <option>Admin User</option>
+                                        <option>Department Head</option>
+                                        <option>Senior Staff</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Approval Timeout (hours)</label>
+                                    <input type="number" class="input-field" value="24" min="1" max="168">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Retention -->
+                        <div class="card">
+                            <h4 class="font-semibold text-text-primary mb-4">Data Retention</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Document Storage (months)</label>
+                                    <input type="number" class="input-field" value="36" min="1" max="120">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Audit Log Retention (months)</label>
+                                    <input type="number" class="input-field" value="12" min="1" max="60">
+                                </div>
+                                <div>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2" checked>
+                                        <span class="text-sm">Auto-archive old documents</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Settings -->
+                        <div class="card">
+                            <h4 class="font-semibold text-text-primary mb-4">Security Settings</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Session Timeout (minutes)</label>
+                                    <input type="number" class="input-field" value="30" min="5" max="480">
+                                </div>
+                                <div>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2" checked>
+                                        <span class="text-sm">Enable two-factor authentication</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-2" checked>
+                                        <span class="text-sm">Log all user activities</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Password Policy</label>
+                                    <select class="input-field">
+                                        <option>Standard (8+ characters)</option>
+                                        <option>Strong (12+ characters, mixed case)</option>
+                                        <option>Enterprise (16+ characters, complex)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button class="btn-primary">Save Configuration</button>
+                    </div>
+                </div>
+
+                <!-- Rollback Tab -->
+                <div id="rollback" class="tab-content hidden">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-text-primary mb-4 md:mb-0">Rollback Operations</h3>
+                        <div class="flex items-center space-x-2 text-sm text-warning-600">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Use rollback operations with caution</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Recent Changes -->
+                        <div class="card">
+                            <h4 class="font-semibold text-text-primary mb-4">Recent Changes Available for Rollback</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-secondary-50 rounded-lg border border-border">
+                                    <div>
+                                        <h5 class="font-medium text-text-primary">Document Processing - DOC-2025-1847</h5>
+                                        <p class="text-sm text-secondary-600">OCR data extraction and field mapping</p>
+                                        <div class="flex items-center space-x-4 mt-2 text-xs text-secondary-500">
+                                            <span>By: admin@college.edu</span>
+                                            <span>Time: Nov 01, 2025 09:45 AM</span>
+                                            <span>Changes: 5 fields modified</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn-secondary text-sm">
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                                        </svg>
+                                        Rollback
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 bg-surface rounded-lg border border-border">
+                                    <div>
+                                        <h5 class="font-medium text-text-primary">User Permission Update - staff@college.edu</h5>
+                                        <p class="text-sm text-secondary-600">Added approval permissions</p>
+                                        <div class="flex items-center space-x-4 mt-2 text-xs text-secondary-500">
+                                            <span>By: admin@college.edu</span>
+                                            <span>Time: Nov 01, 2025 08:30 AM</span>
+                                            <span>Changes: Permission level modified</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn-secondary text-sm">
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                                        </svg>
+                                        Rollback
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center justify-between p-4 bg-surface rounded-lg border border-border">
+                                    <div>
+                                        <h5 class="font-medium text-text-primary">System Configuration Change</h5>
+                                        <p class="text-sm text-secondary-600">OCR accuracy threshold updated to 85%</p>
+                                        <div class="flex items-center space-x-4 mt-2 text-xs text-secondary-500">
+                                            <span>By: admin@college.edu</span>
+                                            <span>Time: Oct 31, 2025 04:15 PM</span>
+                                            <span>Changes: Threshold: 80% → 85%</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn-secondary text-sm">
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                                        </svg>
+                                        Rollback
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bulk Rollback -->
+                        <div class="card">
+                            <h4 class="font-semibold text-text-primary mb-4">Bulk Rollback Operations</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Rollback Type</label>
+                                    <select class="input-field">
+                                        <option>Document Processing</option>
+                                        <option>User Management</option>
+                                        <option>System Configuration</option>
+                                        <option>All Changes</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text-primary mb-2">Time Range</label>
+                                    <select class="input-field">
+                                        <option>Last Hour</option>
+                                        <option>Last 6 Hours</option>
+                                        <option>Last 24 Hours</option>
+                                        <option>Custom Range</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-4 bg-warning-50 border border-warning-200 rounded-lg">
+                                <div class="flex items-start space-x-3">
+                                    <svg class="w-5 h-5 text-warning-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <div>
+                                        <h5 class="font-medium text-warning-800">Bulk Rollback Warning</h5>
+                                        <p class="text-sm text-warning-700 mt-1">This operation will affect multiple records and cannot be undone. Please review carefully before proceeding.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-end">
+                                <button class="btn-secondary mr-3">Preview Changes</button>
+                                <button class="bg-warning-600 text-white px-4 py-2 rounded-md font-medium hover:bg-warning-700 transition-colors">Execute Rollback</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-surface border-t border-border py-4">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <p class="text-sm text-secondary-500">
+                    © 2025 Scanter. All Rights Reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Rollback Confirmation Modal -->
+    <div id="rollbackModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-surface rounded-lg shadow-modal max-w-md w-full mx-4">
+            <div class="p-6">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-10 h-10 bg-warning-100 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-warning-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary">Confirm Rollback</h3>
+                </div>
+                <p class="text-secondary-600 mb-6">Are you sure you want to rollback this operation? This action cannot be undone and will revert all changes made during the selected time period.</p>
+                <div class="flex justify-end space-x-3">
+                    <button id="cancelRollback" class="btn-secondary">Cancel</button>
+                    <button id="confirmRollback" class="bg-warning-600 text-white px-4 py-2 rounded-md font-medium hover:bg-warning-700 transition-colors">Confirm Rollback</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                
+                // Remove active class from all tabs and content
+                document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => {
+                    c.classList.add('hidden');
+                    c.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab and show content
+                this.classList.add('active');
+                const content = document.getElementById(tabId);
+                content.classList.remove('hidden');
+                content.classList.add('active');
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Rollback modal functionality
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.textContent.trim().includes('Rollback')) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('rollbackModal').classList.remove('hidden');
+                });
+            }
+        });
+
+        document.getElementById('cancelRollback').addEventListener('click', function() {
+            document.getElementById('rollbackModal').classList.add('hidden');
+        });
+
+        document.getElementById('confirmRollback').addEventListener('click', function() {
+            // Simulate rollback operation
+            document.getElementById('rollbackModal').classList.add('hidden');
+            
+            // Show success notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-success-50 border border-success-200 text-success-700 px-4 py-3 rounded-md shadow-lg z-60';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Rollback completed successfully</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('rollbackModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+
+        // Form submissions
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show success notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-success-50 border border-success-200 text-success-700 px-4 py-3 rounded-md shadow-lg z-60';
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Settings saved successfully</span>
+                    </div>
+                `;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            });
+        });
+
+        // Range slider update
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            slider.addEventListener('input', function() {
+                const value = this.value;
+                const span = this.parentNode.querySelector('span');
+                if (span) {
+                    span.textContent = value + '%';
+                }
+            });
+        });
+
+        // Auto-refresh audit logs every 30 seconds
+        setInterval(() => {
+            const timestamp = new Date().toLocaleString('en-US', {
+                month: 'short',
+                day: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+            
+            // Update first row timestamp to show real-time updates
+            const firstTimestamp = document.querySelector('tbody tr:first-child td:first-child');
+            if (firstTimestamp) {
+                firstTimestamp.textContent = timestamp;
+            }
+        }, 30000);
+
+        // Check authentication
+        if (!localStorage.getItem('userEmail')) {
+            window.location.href = 'login.html';
+        }
+
+        // Check admin role
+        const userRole = localStorage.getItem('userRole');
+        if (userRole !== 'admin') {
+            // Redirect non-admin users
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+
+    <style>
+        .tab-btn {
+            @apply flex items-center px-4 py-3 text-sm font-medium text-secondary-600 border-b-2 border-transparent hover:text-text-primary hover:border-secondary-300 transition-colors whitespace-nowrap;
+        }
+        
+        .tab-btn.active {
+            @apply text-primary border-primary;
+        }
+        
+        .tab-content {
+            @apply animate-fade-in;
+        }
+        
+        /* Custom scrollbar for mobile */
+        .overflow-x-auto::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .overflow-x-auto::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        .overflow-x-auto::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+        
+        .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

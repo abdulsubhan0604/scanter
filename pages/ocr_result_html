@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Results - Scanter</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fscanter1886back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-surface shadow-sm border-b border-border">
+            <div class="max-w-7xl mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <!-- Logo and Title -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-semibold text-text-primary">Scanter</h1>
+                            <p class="text-sm text-secondary-600 hidden md:block">OCR Results</p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Menu -->
+                    <nav class="hidden md:flex items-center space-x-6">
+                        <a href="dashboard.html" class="text-secondary-600 hover:text-primary transition-colors">Dashboard</a>
+                        <a href="document_scanner.html" class="text-secondary-600 hover:text-primary transition-colors">Scanner</a>
+                        <a href="ocr_results.html" class="text-primary font-medium">OCR Results</a>
+                        <a href="record_management.html" class="text-secondary-600 hover:text-primary transition-colors">Records</a>
+                        <a href="admin_panel.html" class="text-secondary-600 hover:text-primary transition-colors">Admin</a>
+                    </nav>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-md text-secondary-600 hover:text-primary hover:bg-secondary-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu -->
+                <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-border pt-4">
+                    <nav class="flex flex-col space-y-3">
+                        <a href="dashboard.html" class="text-secondary-600 hover:text-primary transition-colors py-2">Dashboard</a>
+                        <a href="document_scanner.html" class="text-secondary-600 hover:text-primary transition-colors py-2">Scanner</a>
+                        <a href="ocr_results.html" class="text-primary font-medium py-2">OCR Results</a>
+                        <a href="record_management.html" class="text-secondary-600 hover:text-primary transition-colors py-2">Records</a>
+                        <a href="admin_panel.html" class="text-secondary-600 hover:text-primary transition-colors py-2">Admin</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-7xl mx-auto w-full px-4 py-6">
+            <!-- Page Header -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-2xl font-semibold text-text-primary">OCR Results</h2>
+                        <p class="text-secondary-600 mt-1">Verify and edit extracted data before submission</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="flex items-center space-x-2 text-sm text-secondary-600">
+                            <svg class="w-4 h-4 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Processing Complete</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Indicator -->
+                <div class="flex items-center space-x-4 text-sm">
+                    <div class="flex items-center space-x-2 text-success-600">
+                        <div class="w-6 h-6 bg-success-600 rounded-full flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <span>Scan Complete</span>
+                    </div>
+                    <div class="w-8 h-px bg-success-600"></div>
+                    <div class="flex items-center space-x-2 text-primary">
+                        <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                            <span class="text-white text-xs font-medium">2</span>
+                        </div>
+                        <span class="font-medium">Verify Data</span>
+                    </div>
+                    <div class="w-8 h-px bg-secondary-300"></div>
+                    <div class="flex items-center space-x-2 text-secondary-400">
+                        <div class="w-6 h-6 bg-secondary-300 rounded-full flex items-center justify-center">
+                            <span class="text-secondary-600 text-xs font-medium">3</span>
+                        </div>
+                        <span>Submit</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Document Preview Panel -->
+                <div class="order-2 lg:order-1">
+                    <div class="card h-full">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-text-primary">Document Preview</h3>
+                            <div class="flex items-center space-x-2">
+                                <button id="zoomOutBtn" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded-md">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM13 10H7"></path>
+                                    </svg>
+                                </button>
+                                <span id="zoomLevel" class="text-sm text-secondary-600 min-w-[50px] text-center">100%</span>
+                                <button id="zoomInBtn" class="p-2 text-secondary-600 hover:text-primary hover:bg-secondary-100 rounded-md">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Document Image Container -->
+                        <div class="relative bg-secondary-50 rounded-lg overflow-hidden" style="min-height: 500px;">
+                            <div id="documentContainer" class="relative w-full h-full flex items-center justify-center">
+                                <img 
+                                    id="documentImage" 
+                                    src="https://images.unsplash.com/photo-1614513445677-1d4d25bec741" 
+                                    alt="Scanned student document with highlighted text regions for data extraction"
+                                    class="max-w-full max-h-full object-contain cursor-pointer transition-transform duration-200"
+                                    style="transform: scale(1);"
+                                    onerror="this.src='https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;"
+                                >
+                                
+                                <!-- Highlighted Regions -->
+                                <div class="absolute inset-0 pointer-events-none">
+                                    <!-- Roll Number Highlight -->
+                                    <div 
+                                        class="absolute bg-primary bg-opacity-20 border-2 border-primary rounded cursor-pointer pointer-events-auto highlight-region" 
+                                        data-field="rollNumber"
+                                        style="top: 15%; left: 60%; width: 25%; height: 8%;"
+                                        title="Click to edit Roll Number"
+                                    >
+                                        <div class="absolute -top-6 left-0 bg-primary text-white px-2 py-1 rounded text-xs font-medium">
+                                            Roll Number
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Student ID Highlight -->
+                                    <div 
+                                        class="absolute bg-accent bg-opacity-20 border-2 border-accent rounded cursor-pointer pointer-events-auto highlight-region" 
+                                        data-field="studentId"
+                                        style="top: 25%; left: 60%; width: 25%; height: 8%;"
+                                        title="Click to edit Student ID"
+                                    >
+                                        <div class="absolute -top-6 left-0 bg-accent text-white px-2 py-1 rounded text-xs font-medium">
+                                            Student ID
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Name Highlight -->
+                                    <div 
+                                        class="absolute bg-warning bg-opacity-20 border-2 border-warning rounded cursor-pointer pointer-events-auto highlight-region" 
+                                        data-field="studentName"
+                                        style="top: 35%; left: 60%; width: 30%; height: 8%;"
+                                        title="Click to edit Student Name"
+                                    >
+                                        <div class="absolute -top-6 left-0 bg-warning text-white px-2 py-1 rounded text-xs font-medium">
+                                            Student Name
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Marks Highlight -->
+                                    <div 
+                                        class="absolute bg-success bg-opacity-20 border-2 border-success rounded cursor-pointer pointer-events-auto highlight-region" 
+                                        data-field="marks"
+                                        style="top: 50%; left: 60%; width: 20%; height: 12%;"
+                                        title="Click to edit Marks"
+                                    >
+                                        <div class="absolute -top-6 left-0 bg-success text-white px-2 py-1 rounded text-xs font-medium">
+                                            Marks
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Document Actions -->
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center space-x-2 text-sm text-secondary-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span>Click highlighted regions to edit corresponding fields</span>
+                            </div>
+                            <button id="rescanBtn" class="btn-secondary text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                Re-scan Document
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extracted Data Panel -->
+                <div class="order-1 lg:order-2">
+                    <div class="card h-full">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold text-text-primary">Extracted Data</h3>
+                            <div class="flex items-center space-x-2 text-sm">
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-3 h-3 bg-success-500 rounded-full"></div>
+                                    <span class="text-secondary-600">High</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-3 h-3 bg-warning-500 rounded-full"></div>
+                                    <span class="text-secondary-600">Medium</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <div class="w-3 h-3 bg-error-500 rounded-full"></div>
+                                    <span class="text-secondary-600">Low</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Extraction Form -->
+                        <form id="ocrDataForm" class="space-y-6">
+                            <!-- Roll Number -->
+                            <div class="form-field" data-field="rollNumber">
+                                <label for="rollNumber" class="block text-sm font-medium text-text-primary mb-2">
+                                    Roll Number
+                                    <span class="text-error-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input 
+                                        type="text" 
+                                        id="rollNumber" 
+                                        name="rollNumber"
+                                        class="input-field pr-20"
+                                        value="CS2021001"
+                                        required
+                                    >
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="confidence-indicator bg-success-500 w-3 h-3 rounded-full" title="High Confidence: 95%"></div>
+                                            <span class="text-xs text-secondary-600 font-medium">95%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="validation-message hidden mt-1 text-sm text-error-600"></div>
+                            </div>
+
+                            <!-- Student ID -->
+                            <div class="form-field" data-field="studentId">
+                                <label for="studentId" class="block text-sm font-medium text-text-primary mb-2">
+                                    Student ID
+                                    <span class="text-error-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input 
+                                        type="text" 
+                                        id="studentId" 
+                                        name="studentId"
+                                        class="input-field pr-20"
+                                        value="STU2021001"
+                                        required
+                                    >
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="confidence-indicator bg-success-500 w-3 h-3 rounded-full" title="High Confidence: 92%"></div>
+                                            <span class="text-xs text-secondary-600 font-medium">92%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="validation-message hidden mt-1 text-sm text-error-600"></div>
+                            </div>
+
+                            <!-- Student Name -->
+                            <div class="form-field" data-field="studentName">
+                                <label for="studentName" class="block text-sm font-medium text-text-primary mb-2">
+                                    Student Name
+                                    <span class="text-error-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input 
+                                        type="text" 
+                                        id="studentName" 
+                                        name="studentName"
+                                        class="input-field pr-20"
+                                        value="Sarah Johnson"
+                                        required
+                                    >
+                                    <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="confidence-indicator bg-warning-500 w-3 h-3 rounded-full" title="Medium Confidence: 78%"></div>
+                                            <span class="text-xs text-secondary-600 font-medium">78%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="validation-message hidden mt-1 text-sm text-error-600"></div>
+                            </div>
+
+                            <!-- Marks/Grades -->
+                            <div class="form-field" data-field="marks">
+                                <label for="marks" class="block text-sm font-medium text-text-primary mb-2">
+                                    Marks/Grades
+                                    <span class="text-error-500">*</span>
+                                </label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="relative">
+                                        <input 
+                                            type="text" 
+                                            id="subject1" 
+                                            name="subject1"
+                                            class="input-field pr-16"
+                                            placeholder="Subject 1"
+                                            value="Mathematics: 85"
+                                        >
+                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                            <div class="confidence-indicator bg-success-500 w-3 h-3 rounded-full" title="High Confidence: 88%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="relative">
+                                        <input 
+                                            type="text" 
+                                            id="subject2" 
+                                            name="subject2"
+                                            class="input-field pr-16"
+                                            placeholder="Subject 2"
+                                            value="Physics: 92"
+                                        >
+                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                            <div class="confidence-indicator bg-success-500 w-3 h-3 rounded-full" title="High Confidence: 91%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="relative">
+                                        <input 
+                                            type="text" 
+                                            id="subject3" 
+                                            name="subject3"
+                                            class="input-field pr-16"
+                                            placeholder="Subject 3"
+                                            value="Chemistry: 79"
+                                        >
+                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                            <div class="confidence-indicator bg-warning-500 w-3 h-3 rounded-full" title="Medium Confidence: 72%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="relative">
+                                        <input 
+                                            type="text" 
+                                            id="subject4" 
+                                            name="subject4"
+                                            class="input-field pr-16"
+                                            placeholder="Subject 4"
+                                            value="English: 88"
+                                        >
+                                        <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                            <div class="confidence-indicator bg-success-500 w-3 h-3 rounded-full" title="High Confidence: 86%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="validation-message hidden mt-1 text-sm text-error-600"></div>
+                            </div>
+
+                            <!-- Remarks -->
+                            <div class="form-field" data-field="remarks">
+                                <label for="remarks" class="block text-sm font-medium text-text-primary mb-2">
+                                    Remarks
+                                </label>
+                                <div class="relative">
+                                    <textarea 
+                                        id="remarks" 
+                                        name="remarks"
+                                        rows="3"
+                                        class="input-field resize-none"
+                                        placeholder="Additional notes or comments..."
+                                    >Excellent performance in all subjects. Recommended for advanced placement.</textarea>
+                                    <div class="absolute top-3 right-3">
+                                        <div class="confidence-indicator bg-warning-500 w-3 h-3 rounded-full" title="Medium Confidence: 65%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="bg-secondary-50 rounded-lg p-4">
+                                <h4 class="text-sm font-medium text-text-primary mb-3">Additional Information</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <span class="text-secondary-600">Document Type:</span>
+                                        <span class="ml-2 font-medium text-text-primary">Mark Sheet</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-secondary-600">Academic Year:</span>
+                                        <span class="ml-2 font-medium text-text-primary">2023-2024</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-secondary-600">Semester:</span>
+                                        <span class="ml-2 font-medium text-text-primary">Fall 2023</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-secondary-600">Overall Confidence:</span>
+                                        <span class="ml-2 font-medium text-success-600">86%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-border">
+                                <button 
+                                    type="button" 
+                                    id="saveDraftBtn"
+                                    class="btn-secondary flex-1 py-3 text-base font-medium min-h-[48px] flex items-center justify-center space-x-2"
+                                >
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                    <span>Save Draft</span>
+                                </button>
+                                <button 
+                                    type="submit" 
+                                    id="submitBtn"
+                                    class="btn-primary flex-1 py-3 text-base font-medium min-h-[48px] flex items-center justify-center space-x-2"
+                                >
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Submit for Approval</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-surface border-t border-border py-4 mt-8">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <p class="text-sm text-secondary-500">
+                    © 2025 Scanter. All Rights Reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-surface rounded-lg shadow-modal max-w-md w-full p-6 animate-fade-in">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-text-primary mb-2">Data Submitted Successfully!</h3>
+                <p class="text-secondary-600 mb-6">The extracted data has been submitted for approval and will be processed shortly.</p>
+                <div class="flex space-x-3">
+                    <button id="viewDashboardBtn" class="btn-primary flex-1">View Dashboard</button>
+                    <button id="scanAnotherBtn" class="btn-secondary flex-1">Scan Another</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Zoom functionality
+        let currentZoom = 1;
+        const documentImage = document.getElementById('documentImage');
+        const zoomLevel = document.getElementById('zoomLevel');
+
+        document.getElementById('zoomInBtn').addEventListener('click', function() {
+            if (currentZoom < 2) {
+                currentZoom += 0.25;
+                updateZoom();
+            }
+        });
+
+        document.getElementById('zoomOutBtn').addEventListener('click', function() {
+            if (currentZoom > 0.5) {
+                currentZoom -= 0.25;
+                updateZoom();
+            }
+        });
+
+        function updateZoom() {
+            documentImage.style.transform = scale(${currentZoom});
+            zoomLevel.textContent = ${Math.round(currentZoom * 100)}%;
+        }
+
+        // Highlight region clicks
+        document.querySelectorAll('.highlight-region').forEach(region => {
+            region.addEventListener('click', function() {
+                const fieldName = this.dataset.field;
+                const field = document.getElementById(fieldName);
+                if (field) {
+                    field.focus();
+                    field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Add visual feedback
+                    const formField = field.closest('.form-field');
+                    formField.classList.add('ring-2', 'ring-primary', 'ring-opacity-50');
+                    setTimeout(() => {
+                        formField.classList.remove('ring-2', 'ring-primary', 'ring-opacity-50');
+                    }, 2000);
+
+                    // Voice feedback
+                    if ('speechSynthesis' in window) {
+                        const fieldLabel = formField.querySelector('label').textContent.replace('*', '').trim();
+                        const utterance = new SpeechSynthesisUtterance(Editing ${fieldLabel} field);
+                        speechSynthesis.speak(utterance);
+                    }
+                }
+            });
+        });
+
+        // Real-time validation
+        function validateField(field) {
+            const value = field.value.trim();
+            const fieldName = field.name;
+            const validationMessage = field.closest('.form-field').querySelector('.validation-message');
+            let isValid = true;
+            let message = '';
+
+            switch (fieldName) {
+                case 'rollNumber':
+                    if (!value) {
+                        isValid = false;
+                        message = 'Roll number is required';
+                    } else if (!/^[A-Z]{2}\d{7}$/.test(value)) {
+                        isValid = false;
+                        message = 'Roll number format should be like CS2021001';
+                    }
+                    break;
+                case 'studentId':
+                    if (!value) {
+                        isValid = false;
+                        message = 'Student ID is required';
+                    } else if (!/^STU\d{7}$/.test(value)) {
+                        isValid = false;
+                        message = 'Student ID format should be like STU2021001';
+                    }
+                    break;
+                case 'studentName':
+                    if (!value) {
+                        isValid = false;
+                        message = 'Student name is required';
+                    } else if (value.length < 2) {
+                        isValid = false;
+                        message = 'Student name must be at least 2 characters';
+                    }
+                    break;
+            }
+
+            if (isValid) {
+                field.classList.remove('border-error-500', 'focus:ring-error-500');
+                field.classList.add('border-success-500', 'focus:ring-success-500');
+                validationMessage.classList.add('hidden');
+            } else {
+                field.classList.remove('border-success-500', 'focus:ring-success-500');
+                field.classList.add('border-error-500', 'focus:ring-error-500');
+                validationMessage.textContent = message;
+                validationMessage.classList.remove('hidden');
+            }
+
+            return isValid;
+        }
+
+        // Add validation listeners
+        ['rollNumber', 'studentId', 'studentName'].forEach(fieldName => {
+            const field = document.getElementById(fieldName);
+            field.addEventListener('blur', () => validateField(field));
+            field.addEventListener('input', () => {
+                // Clear validation styling on input
+                field.classList.remove('border-error-500', 'focus:ring-error-500', 'border-success-500', 'focus:ring-success-500');
+            });
+        });
+
+        // Save draft functionality
+        document.getElementById('saveDraftBtn').addEventListener('click', function() {
+            const formData = new FormData(document.getElementById('ocrDataForm'));
+            const data = Object.fromEntries(formData);
+            
+            // Save to localStorage as draft
+            localStorage.setItem('ocrDraft', JSON.stringify({
+                ...data,
+                timestamp: new Date().toISOString(),
+                status: 'draft'
+            }));
+
+            // Show success feedback
+            this.innerHTML = `
+                <svg class="w-5 h-5 text-success-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                </svg>
+                <span>Saved!</span>
+            `;
+
+            setTimeout(() => {
+                this.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <span>Save Draft</span>
+                `;
+            }, 2000);
+
+            // Voice feedback
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance('Draft saved successfully');
+                speechSynthesis.speak(utterance);
+            }
+        });
+
+        // Form submission
+        document.getElementById('ocrDataForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate all required fields
+            const requiredFields = ['rollNumber', 'studentId', 'studentName'];
+            let allValid = true;
+            
+            requiredFields.forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                if (!validateField(field)) {
+                    allValid = false;
+                }
+            });
+
+            if (!allValid) {
+                // Voice feedback for validation errors
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance('Please correct the validation errors before submitting');
+                    speechSynthesis.speak(utterance);
+                }
+                return;
+            }
+
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Submitting...</span>
+            `;
+
+            // Simulate submission
+            setTimeout(() => {
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                // Save to localStorage
+                const existingRecords = JSON.parse(localStorage.getItem('scannedRecords') || '[]');
+                existingRecords.push({
+                    id: Date.now(),
+                    ...data,
+                    timestamp: new Date().toISOString(),
+                    status: 'pending_approval',
+                    confidence: 86
+                });
+                localStorage.setItem('scannedRecords', JSON.stringify(existingRecords));
+
+                // Clear draft
+                localStorage.removeItem('ocrDraft');
+
+                // Show success modal
+                document.getElementById('successModal').classList.remove('hidden');
+
+                // Voice feedback
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance('Data submitted successfully for approval');
+                    speechSynthesis.speak(utterance);
+                }
+
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalContent;
+            }, 2000);
+        });
+
+        // Success modal actions
+        document.getElementById('viewDashboardBtn').addEventListener('click', function() {
+            window.location.href = 'dashboard.html';
+        });
+
+        document.getElementById('scanAnotherBtn').addEventListener('click', function() {
+            window.location.href = 'document_scanner.html';
+        });
+
+        // Re-scan button
+        document.getElementById('rescanBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to re-scan this document? All current data will be lost.')) {
+                window.location.href = 'document_scanner.html';
+            }
+        });
+
+        // Close modal on outside click
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+
+        // Load draft data if available
+        window.addEventListener('load', function() {
+            const draft = localStorage.getItem('ocrDraft');
+            if (draft) {
+                const draftData = JSON.parse(draft);
+                Object.keys(draftData).forEach(key => {
+                    const field = document.getElementById(key);
+                    if (field && key !== 'timestamp' && key !== 'status') {
+                        field.value = draftData[key];
+                    }
+                });
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch (e.key) {
+                    case 's':
+                        e.preventDefault();
+                        document.getElementById('saveDraftBtn').click();
+                        break;
+                    case 'Enter':
+                        if (e.shiftKey) {
+                            e.preventDefault();
+                            document.getElementById('submitBtn').click();
+                        }
+                        break;
+                }
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
